@@ -2,6 +2,7 @@ export interface Profile {
   name: string;
   shortName: string;
   professionalTitle: string;
+  freelanceTitle: string;
   location: string;
   email: string;
   phone: string;

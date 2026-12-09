@@ -464,4 +464,26 @@ No feature will be marked complete solely because it builds; interaction accepta
 
 ## 11. Approval gate
 
+### Client-focused refresh
+
+Phase 1 is complete. About now introduces Naeem as an independent web developer in Kuala Lumpur and places Discuss a project and View selected work before the biography. Contact invites a short brief through the existing Email and WhatsApp links. The shared CV link points to the PDF already in the checkout.
+
+Validation on 2026-12-09 passed `npm run check` and `npm run build`. Browser checks covered the opening links and history at 320, 375, 1023, 1024 and 1440px, desktop heading focus, the native Contact anchor with JavaScript disabled, and all three case-study deep links.
+
+Step 02, the hero redesign, is complete. The headline, freelance availability and project actions lead the opening chapter. A short credibility section precedes the longer biography, education and CV download. The hero uses “5+ years” and cites 2020 as the start of Naeem’s development career. The employment dates include gaps and do not establish six full years of work.
+
+`npm run check` and `npm run build` passed. Browser checks at 320, 375, 1023, 1024 and 1440px verified both actions, keyboard activation, desktop heading focus and browser history with reduced motion enabled. The Contact anchor worked with JavaScript disabled, and all three case-study deep links opened.
+
+Step 03 adds the Services Directory directly below the hero, using six numbered listings with benefits, deliverables and project-based quotation copy. The service data also supplies the optional Contact selector. Service links open Contact with the relevant option selected and include the service in the email subject or WhatsApp draft.
+
+`npm run check` and `npm run build` passed. Browser checks from 320px to 1440px covered layout, keyboard navigation, focus and history. All six service links preselected the correct service and updated both contact links. Service links also reached Contact with JavaScript disabled.
+
+Step 04 updates Selected Work with business-led summaries, project-type filters, highlights and a consistent case-study structure. PROLAB is identified as independent freelance work. Valiram and Quivo are employer projects. The experience section links visitors to the career archive and Contact.
+
+`npm run check` and `npm run build` passed. Browser checks at six widths covered the category filters, the enquiry CTA and the three case-study links. The final build also confirmed Quivo’s employer label in the archive and case study.
+
+After Naeem confirmed completion, the Shopify CRM Loyalty App moved into Selected Work as an employer team contribution under E-commerce applications. The text-only entry has a case study and supports a cover image once the screenshot is supplied. `npm run check` and `npm run build` passed. Generated HTML confirms four project entries, the completed loyalty case study, and three project thumbnails.
+
+After Naeem supplied the INVITE by Valiram screenshots, the dashboard became the project cover and the checkout extension became a captioned figure in the case study. The copy now explains points balances, tier progress and checkout redemption. `npm run check` and `npm run build` passed, and both PNGs and their references were verified in the static output.
+
 All implementation milestones are complete. Publication remains gated by the personal-content checklist in the README: approved portrait, biography, experience label and availability, project facts/screenshots/outcomes, canonical domain, and Open Graph image.

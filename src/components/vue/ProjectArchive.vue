@@ -35,6 +35,7 @@ onMounted(() => {
     const source = row.dataset.cover;
     const coverAlt = row.dataset.coverAlt;
     const title = row.dataset.title;
+    if (preview) preview.hidden = !source;
     if (previewImage && source && title) {
       previewImage.src = source;
       previewImage.alt = coverAlt ?? `Project cover for ${title}`;
@@ -60,6 +61,7 @@ onMounted(() => {
       if (emptyState) emptyState.hidden = visibleCount !== 0;
       const firstVisible = rows.find((row) => !row.hidden);
       if (firstVisible) setPreview(firstVisible);
+      else if (preview) preview.hidden = true;
       announcement.value = `${visibleCount} project${visibleCount === 1 ? '' : 's'} shown for ${category}`;
     }, { signal });
   });
@@ -77,7 +79,9 @@ onMounted(() => {
     document.querySelector<HTMLElement>('#work .section-heading'),
     archive.querySelector<HTMLElement>('[data-project-filters]'),
     archive.querySelector<HTMLElement>('.project-browser'),
+    archive.querySelector<HTMLElement>('[data-project-context]'),
     document.querySelector<HTMLElement>('.mobile-header'),
+    document.querySelector<HTMLElement>('.mobile-footer'),
     document.querySelector<HTMLElement>('.desktop-footer'),
     document.querySelector<HTMLElement>('.index-rail'),
   ].filter((item): item is HTMLElement => Boolean(item));

@@ -1,9 +1,17 @@
 ---
-title: Quivo WordPress Site
+title: Quivo Restaurant Website
 slug: quivo-wordpress-site
-summary: The project aims to deliver a professional digital platform where customers can explore branch locations and menus, get directions, and make reservations.
+summary: A restaurant website that helps customers find a branch, browse menus and access reservation options, with reusable pages that make content updates easier for the business.
 year: 2025
-category: WordPress
+category: Hospitality websites
+industry: Food & Beverage
+projectType: Hospitality Website
+engagement: employer
+contribution: Implemented responsive layouts and branch templates, and supported testing and launch.
+highlights:
+  - Branch pages with location and menu details
+  - Direct access to directions and reservation options
+  - Reusable branch layouts for consistent updates
 technologies:
   - WordPress
   - PHP
@@ -16,7 +24,6 @@ order: 3
 coverImage: /images/projects/project-quivo.webp
 gallery:
   - /images/projects/project-quivo.webp
-clientName: Client name to be confirmed
 role: Web Application Developer
 projectUrl: https://quivo.my/
 nda: true
@@ -24,35 +31,28 @@ draft: false
 placeholder: false
 ---
 
-## Overview
+#### Project overview
 
-The Quivo WordPress Website project focuses on developing a modern, responsive, and user-friendly website that effectively presents the company’s services, brand identity, and key information. Built on WordPress, the website enables easy content management through customized layouts, reusable components, mobile responsiveness, performance optimization, and essential security and SEO considerations.
+Quivo’s restaurant website brings together the information guests need to plan a visit, including branches, menus, directions and reservations.
 
-The project aims to deliver a professional digital platform where customers can explore branch locations and menus, get directions, and make reservations. It is also designed to be easy for administrators to maintain, scalable for future updates, and accessible across desktop, tablet, and mobile devices.
+#### Business challenge
 
-## Challenge
+Customers needed a quick way to find the right branch and see its details, especially on a phone. The team needed a consistent way to maintain branch pages as information changed.
 
-The main challenge was to create a modern and visually consistent website that allows customers to easily explore Quivo’s branches, menus, directions, and reservation options. The website also needed to remain responsive, fast, easy to manage, and scalable for future content and feature updates.
+#### Solution delivered
 
-## Approach
+The WordPress site uses a reusable branch template that groups location details, menus, directions and reservation options together. Responsive layouts keep those actions easy to find across screen sizes.
 
-- Build the website using WordPress for flexible content management.
-- Develop customized layouts and reusable components for consistent page design.
-- Organize branch, menu, location, and reservation information clearly.
-- Optimize the website for desktop, tablet, and mobile devices.
-- Apply best practices for performance, security, accessibility, and SEO.
-- Ensure that website content can be easily updated by administrators without requiring development support.
+#### Key features
 
-## Contributions
+- Dedicated pages for restaurant branches.
+- Menus, directions and reservation options available from branch pages.
+- Reusable layouts and editable content for branch updates.
 
-- Developed and customized the WordPress website based on the approved design and business requirements.
-- Created reusable page sections and responsive components to maintain design consistency.
-- Implemented customer journeys for viewing branches and menus, getting directions, and making reservations.
-- Optimized the website’s layout, performance, and responsiveness across desktop, tablet, and mobile devices.
-- Developed custom plugin to deliver tailored functionality, reduce third-party plugin costs, and ensure the interface matched the approved design.
-- Created custom landing-page template for each store branch, making content easier to maintain and supporting future expansion.
-- Supported content configuration, testing, issue resolution, and final website deployment.
+#### Business outcomes
 
-## Outcome
+Guests can look up a branch, review its menu and access directions or reservations from the website. The shared template gives site editors a consistent way to maintain branch information.
 
-The project delivered a professional and user-friendly website that gives customers convenient access to Quivo’s branch information, menus, directions, and reservation services. The website is responsive across common devices, easier for administrators to maintain, and structured to support future business and content requirements.
+#### My role and contributions
+
+Through my employer, I developed responsive WordPress layouts and reusable page sections, built the branch template, and implemented the paths to menus, directions and reservations. I built custom WordPress functionality to match the approved design and supported content setup, testing, issue resolution and deployment.

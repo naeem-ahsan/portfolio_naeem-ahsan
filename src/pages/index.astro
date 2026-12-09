@@ -17,7 +17,7 @@ import Experience from '../sections/Experience.astro';
 import SelectedWork from '../sections/SelectedWork.astro';
 import Skills from '../sections/Skills.astro';
 
-const projects = (await getCollection('projects', ({ data }) => !data.draft))
+const projects = (await getCollection('projects', ({ data }) => !data.draft && !data.placeholder))
   .sort((a, b) => a.data.order - b.data.order);
 const featuredProjects = projects
   .filter((project) => project.data.featured)

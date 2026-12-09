@@ -1,34 +1,62 @@
 ---
-import SectionHeading from '../components/astro/SectionHeading.astro';
 import { education } from '../data/education';
 import { profile } from '../data/profile';
+import Services from './Services.astro';
 ---
 
-<SectionHeading id="about" numeral="I" title="From the Editor’s Desk" kicker="Profile · Education · Working principles" level={1} />
+<div class="hero">
+  <header class="hero-heading">
+    <p class="eyebrow">{profile.freelanceTitle} · {profile.location}</p>
+    <h1 id="heading-about" class="chapter-title hero-title" tabindex="-1">Your business deserves a website that works as hard as you do.</h1>
+  </header>
 
-<div class="about-grid">
-  <figure>
-    <img src={profile.portrait} width="640" height="800" alt="Portrait photograph of Naeem Ahsan" loading="eager" fetchpriority="high" />
-  </figure>
+  <div class="hero-intro">
+    <div class="hero-copy">
+      <p class="prose-copy">I’m {profile.shortName}, a web developer based in Malaysia. Since 2020, I’ve built websites, e-commerce stores and custom web solutions that help businesses establish and grow their online presence.</p>
+      {profile.availability && <p class="hero-availability">{profile.availability}</p>}
+      <div class="about-actions">
+        <a class="action-link action-link--primary" href="#contact" data-chapter-link="contact">Discuss Your Project</a>
+        <a class="link-arrow" href="#work" data-chapter-link="work">Explore My Work</a>
+      </div>
+    </div>
 
+    <figure class="about-portrait">
+      <img src={profile.portrait} width="640" height="800" alt="Portrait of Naeem Ahsan" loading="eager" />
+    </figure>
+  </div>
+
+  <div class="hero-credibility">
+    <ul class="hero-facts" aria-label="Experience and availability">
+      <li>{profile.yearsExperience} of professional web development</li>
+      <li>Based in {profile.location}</li>
+      <li>Local and international projects</li>
+      <li>WordPress, Shopify and custom web development</li>
+    </ul>
+    <p class="prose-copy">I’ve supported websites and e-commerce stores for regional and international retail brands.</p>
+  </div>
+</div>
+
+<Services />
+
+<section class="about-background" aria-labelledby="about-background-heading">
+  <header class="about-subheading">
+    <p class="eyebrow">About Naeem</p>
+    <h2 id="about-background-heading">From the Editor’s Desk</h2>
+  </header>
   <div class="about-copy">
-    <p class="about-statement">Hi, I’m Naeem.<br />I build full-stack web experiences.</p>
     <p class="prose-copy">{profile.biography}</p>
     <dl>
-      <div><dt>Location</dt><dd>{profile.location}</dd></div>
-      <div><dt>Experience</dt><dd>{profile.yearsExperience}</dd></div>
-      <div><dt>Availability</dt><dd>{profile.availability}</dd></div>
       <div><dt>Primary focus</dt><dd>{profile.primaryFocus}</dd></div>
       <div><dt>Working style</dt><dd>{profile.workingStyle}</dd></div>
     </dl>
     <a class="link-arrow" href={profile.cvUrl} download>Download CV</a>
   </div>
-</div>
+</section>
 
 <section class="education-archive" aria-labelledby="education-heading">
-  <header class="education-heading">
+  <header class="about-subheading">
     <p class="eyebrow">Academic Record</p>
-    <h3 id="education-heading">Education</h3>
+    <h2 id="education-heading">Education</h2>
   </header>
 
   <ol>
@@ -36,7 +64,7 @@ import { profile } from '../data/profile';
       <li class="education-entry">
         <p class="education-period">{item.startYear}—{item.endYear}</p>
         <div>
-          <h4>{item.qualification}</h4>
+          <h3>{item.qualification}</h3>
           <p class="education-institution">{item.institution}</p>
         </div>
         <div class="education-meta">
@@ -49,35 +77,83 @@ import { profile } from '../data/profile';
 </section>
 
 <style>
-  .about-grid {
-    display: grid;
-    gap: 2.5rem;
-    padding-block: clamp(2rem, 4vw, 4rem);
+  .hero { display: grid; gap: clamp(1.4rem, 3vw, 2.5rem); padding-bottom: clamp(2rem, 5vw, 4rem); }
+  .hero-heading { display: grid; gap: 0.75rem; }
+  .hero-heading .eyebrow { color: var(--color-ink-muted); }
+  .hero-title {
+    max-width: 19ch;
+    font-size: clamp(2.25rem, 5.2vw, 5.4rem);
+    line-height: 0.98;
+    text-transform: none;
+    text-wrap: balance;
   }
 
-  figure { max-width: 22rem; border: 1px solid var(--color-rule); }
-  figure img { aspect-ratio: 4 / 5; filter: grayscale(1); object-fit: cover; }
-  figcaption { padding: 0.6rem; border-top: 1px solid var(--color-rule); font-size: 0.65rem; text-transform: uppercase; }
-  .about-copy { display: grid; align-content: start; gap: 1.5rem; }
-  .about-statement { font-family: var(--font-display); font-size: clamp(2.2rem, 4vw, 4.7rem); line-height: 0.98; text-transform: uppercase; }
+  .hero-intro { display: grid; align-items: start; gap: clamp(1rem, 2.5vw, 2rem); }
+  .hero-copy { display: grid; gap: 1rem; min-width: 0; max-width: 66ch; }
+  .hero-copy > p,
+  .hero-credibility > p { white-space: normal; }
+  .hero-availability {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--color-accent-dark);
+    font-size: 0.76rem;
+    font-weight: 600;
+  }
+  .hero-availability::before {
+    content: '';
+    flex: 0 0 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .about-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; }
+  .about-portrait { width: clamp(6rem, 13vw, 10rem); border: 1px solid var(--color-rule); }
+  .about-portrait img { aspect-ratio: 4 / 5; filter: grayscale(1); object-fit: cover; }
+  .hero-credibility { display: grid; gap: 0.85rem; }
+  .hero-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    border-top: 1px solid var(--color-rule);
+    list-style: none;
+  }
+  .hero-facts li {
+    min-width: 0;
+    padding: 0.75rem 1rem 0.75rem 0;
+    border-bottom: 1px solid var(--color-rule);
+    font-size: 0.75rem;
+    overflow-wrap: break-word;
+  }
+  .hero-credibility > p { color: var(--color-ink-muted); }
+  .about-background,
+  .education-archive { border-top: 1px solid var(--color-rule); }
+  .about-background { padding-bottom: clamp(2rem, 5vw, 4rem); }
+  .about-copy { display: grid; justify-items: start; gap: 1.5rem; max-width: 70ch; }
   dl { display: grid; border-top: 1px solid var(--color-rule); }
   dl div { display: grid; grid-template-columns: minmax(7rem, 0.6fr) 1.4fr; gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--color-rule); }
   dt { color: var(--color-ink-muted); font-size: 0.68rem; text-transform: uppercase; }
   dd { font-size: 0.78rem; }
-  .education-archive { border-top: 1px solid var(--color-rule); }
-  .education-heading { display: grid; gap: 0.6rem; padding: 1.5rem 0; }
-  .education-heading h3 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 400; text-transform: uppercase; }
+  .about-subheading { display: grid; gap: 0.6rem; padding: 1.5rem 0; }
+  .about-subheading h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 400; text-transform: uppercase; }
   .education-archive ol { border-bottom: 1px solid var(--color-rule); list-style: none; }
   .education-entry { display: grid; gap: 0.75rem; padding: 1.5rem 0; border-top: 1px solid var(--color-rule); }
   .education-period,
   .education-institution,
   .education-meta { font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; }
-  .education-entry h4 { max-width: 42rem; font-family: var(--font-display); font-size: clamp(1.35rem, 2.4vw, 2.15rem); font-weight: 400; line-height: 1.08; text-transform: uppercase; }
+  .education-entry h3 { max-width: 42rem; font-family: var(--font-display); font-size: clamp(1.35rem, 2.4vw, 2.15rem); font-weight: 400; line-height: 1.08; text-transform: uppercase; }
   .education-institution { margin-top: 0.6rem; color: var(--color-ink-muted); line-height: 1.5; }
   .education-meta { display: grid; align-content: start; gap: 0.35rem; color: var(--color-ink-muted); }
 
+  @media (max-width: 39.999rem) {
+    .hero-title { max-width: none; font-size: clamp(2rem, 8.5vw, 2.75rem); }
+    .hero-copy { gap: 0.75rem; }
+  }
+
+  @media (min-width: 40rem) {
+    .hero-intro { grid-template-columns: minmax(0, 1fr) auto; }
+  }
+
   @media (min-width: 48rem) {
-    .about-grid { grid-template-columns: minmax(12rem, 0.7fr) minmax(0, 1.5fr); }
     .education-entry { grid-template-columns: minmax(7rem, 0.45fr) minmax(0, 1.55fr) minmax(8rem, 0.5fr); gap: 1.5rem; align-items: start; }
   }
 </style>

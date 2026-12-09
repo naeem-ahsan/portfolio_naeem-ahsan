@@ -2,20 +2,31 @@
 import SectionHeading from '../components/astro/SectionHeading.astro';
 import SocialLinks from '../components/astro/SocialLinks.astro';
 import { profile } from '../data/profile';
+import { services } from '../data/services';
 
 const whatsappNumber = profile.phone.replace(/\D/g, '');
 ---
 
-<SectionHeading id="contact" numeral="V" title="Final Edition" kicker="Contact · Collaboration · Useful work" />
+{services.map((service) => <span class="enquiry-anchor" id={`contact/${service.id}`} aria-hidden="true"></span>)}
+<SectionHeading id="contact" numeral="V" title="Final Edition" kicker="Contact · Project enquiries" />
 
 <div class="contact-layout">
-  <p class="editorial-statement">Let’s build something meaningful.</p>
+  <p class="editorial-statement">Tell me about your project.</p>
   <div class="contact-copy prose-copy">
-    <p>For project enquiries and professional conversations, use one of the direct links below.</p>
+    <p>Send me a short note about what you’d like to build or improve. If you have a website or a target launch date, include those too.</p>
+    <div class="enquiry-service" id="enquiry-service-field" hidden>
+      <label for="enquiry-service">What can I help with?</label>
+      <select id="enquiry-service" aria-describedby="enquiry-service-help">
+        <option value="">Choose a service (optional)</option>
+        {services.map((service) => <option value={service.id}>{service.title}</option>)}
+      </select>
+      <p id="enquiry-service-help">Your choice is included in your email subject or WhatsApp draft.</p>
+    </div>
     <div class="contact-actions">
-      <a class="contact-button" href={`mailto:${profile.email}`}>Email</a>
+      <a class="action-link" id="enquiry-email" href={`mailto:${profile.email}`}>Email</a>
       <a
-        class="contact-button"
+        class="action-link"
+        id="enquiry-whatsapp"
         href={`https://wa.me/${whatsappNumber}`}
         target="_blank"
         rel="noreferrer"
@@ -27,31 +38,54 @@ const whatsappNumber = profile.phone.replace(/\D/g, '');
   </div>
 </div>
 
+<script>
+  const field = document.querySelector<HTMLElement>('#enquiry-service-field');
+  const service = document.querySelector<HTMLSelectElement>('#enquiry-service');
+  const email = document.querySelector<HTMLAnchorElement>('#enquiry-email');
+  const whatsapp = document.querySelector<HTMLAnchorElement>('#enquiry-whatsapp');
+
+  if (field && service && email && whatsapp) {
+    const mailto = email.href;
+    const chat = whatsapp.href;
+
+    const updateLinks = () => {
+      const title = service.value ? service.selectedOptions[0]?.text : '';
+      email.href = title ? `${mailto}?subject=${encodeURIComponent(`Project enquiry: ${title}`)}` : mailto;
+      whatsapp.href = title ? `${chat}?text=${encodeURIComponent(`Hi Naeem, I’d like to discuss a project. I’m interested in: ${title}.`)}` : chat;
+    };
+
+    const selectFromHash = () => {
+      const prefix = '#contact/';
+      const id = location.hash.startsWith(prefix) ? location.hash.slice(prefix.length) : '';
+      service.value = Array.from(service.options).some((option) => option.value === id) ? id : '';
+      updateLinks();
+    };
+
+    service.addEventListener('change', updateLinks);
+    window.addEventListener('hashchange', selectFromHash);
+    window.addEventListener('chapter:history-update', selectFromHash);
+    selectFromHash();
+    field.hidden = false;
+  }
+</script>
+
 <style>
+  .enquiry-anchor { display: block; scroll-margin-top: 5.5rem; }
   .contact-layout { display: grid; gap: 3rem; padding-block: clamp(2.5rem, 6vw, 6rem); }
   .contact-copy { display: grid; gap: 1.5rem; max-width: 38rem; }
   .contact-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-  .contact-button {
-    display: inline-flex;
-    min-width: 8.5rem;
+  .enquiry-service:not([hidden]) { display: grid; gap: var(--space-2); min-width: 0; }
+  .enquiry-service label { font-weight: 600; }
+  .enquiry-service select {
+    width: 100%;
     min-height: 2.75rem;
-    align-items: center;
-    justify-content: center;
-    padding: 0.7rem 1rem;
-    border: 1px solid var(--color-accent-dark);
-    color: var(--color-accent-dark);
-    font-size: 0.76rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-decoration: none;
-    text-transform: uppercase;
-    transition: background-color 180ms ease, color 180ms ease;
+    padding: var(--space-2);
+    border: var(--rule-width) solid var(--color-rule);
+    background: var(--color-paper-light);
+    color: var(--color-ink);
+    font-size: 0.85rem;
   }
-  .contact-button:hover,
-  .contact-button:focus-visible {
-    background: var(--color-accent-dark);
-    color: var(--color-accent-text);
-  }
+  .enquiry-service p { color: var(--color-ink-muted); font-size: 0.75rem; }
   @media (min-width: 48rem) {
     .contact-layout { grid-template-columns: minmax(0, 1.4fr) minmax(18rem, 1.2fr); align-items: end; }
   }

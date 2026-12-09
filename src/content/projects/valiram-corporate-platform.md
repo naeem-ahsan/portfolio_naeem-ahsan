@@ -1,11 +1,19 @@
 ---
 title: Valiram Corporate Platform
 slug: valiram-corporate-platform
-summary: A scalable, content-driven corporate platform built to support multiple brands, country-specific store discovery, reusable components, custom post types & custom plugins to support evolving business needs.
+summary: A centralised website for a multi-brand retailer, bringing brand information, regional store directories, careers and corporate content into a single content management system.
 year: 2026
 startYear: 2024
 endYear: 2026
-category: WordPress
+category: Corporate platforms
+industry: Corporate Website
+projectType: Multi-brand CMS
+engagement: employer
+contribution: Led WordPress development at Valiram, working with design, content, QA and business teams on store discovery, careers and site search.
+highlights:
+  - Brand and country-specific store directories
+  - Search across brands, pages and careers
+  - Reusable templates for multi-market content
 technologies:
   - WordPress
   - PHP
@@ -18,7 +26,6 @@ order: 2
 coverImage: /images/projects/project-valiram.webp
 gallery:
   - /images/projects/project-valiram.webp
-clientName: Client details to be confirmed
 role: Web Application Developer
 projectUrl: https://valiram.com/
 nda: true
@@ -26,49 +33,31 @@ draft: false
 placeholder: false
 ---
 
-## Overview
+#### Project overview
 
-The Valiram Corporate Platform is a custom WordPress website developed to support Valiram’s multi-brand business structure across different markets and content needs. The platform uses reusable theme components, custom post types, structured content, dynamic templates and custom search functionality to make it easier for internal teams to manage brands, stores, campaigns, careers, and corporate information from a central CMS.
+Valiram needed a corporate website that could bring its retail brands, regional stores, careers and company information together. The public site gives visitors one place to explore that information.
 
-## Challenge
+#### Business challenge
 
-The platform needed to accommodate a growing portfolio of brands, country-specific content, store information, career opportunities, and frequently updated corporate content without relying on rigid page-by-page development.
+Valiram’s brands and markets have different content needs. The site needed to accommodate those differences while making stores, job openings and relevant pages easy to find.
 
-The main challenge was creating a flexible content structure that could support different brand requirements while maintaining consistent design, performance, SEO, and ease of use for content administrators. As well as the existing search experience needed to handle a wide range of content types and return more relevant results without forcing full page reloads.
+#### Solution delivered
 
-## Approach
+A shared WordPress content structure supports brand, store, careers and corporate pages. Reusable templates give each type of content a consistent layout while accommodating country-specific information.
 
-- Developed custom WordPress theme components and plugins based on the platform’s business requirements.
-- Created reusable templates and content sections to reduce duplicated development across pages.
-- Structured brand, store, career, and related content using custom post types, taxonomies, and custom fields.
-- Implemented dynamic brand pages and category-based content relationships.
-- Built country-specific and brand-specific store directory experiences.
-- Developed reusable sliders, shortcodes, filters, and content modules that could be managed through the CMS.
-- Added fallback handling for missing images, links, logos, and optional content.
-- Improved responsive behaviour, frontend performance, SEO implementation, and content maintainability.
-- Supported ongoing campaign updates, UI enhancements, bug fixes, and evolving business requirements.
-- Developed a custom AJAX-powered search experience to improve speed, usability, and result relevance.
-- Added support for searching across multiple content types, including pages, posts, brands, jobs, and other structured content.
-- Improved search-result filtering, keyword matching, and frontend responsiveness without requiring full page reloads.
+#### Key features
 
-## Contributions
+- Brand pages and store directories that visitors can filter by country, brand and store type.
+- A careers directory with filters and brand-specific listings.
+- Search across pages, posts, brands and jobs that updates without a full page reload.
+- Reusable content displays for editorial pages and campaigns.
 
-- Led the end-to-end WordPress development of the Valiram corporate website.
-- Built custom plugins, reusable theme components, and dynamic page templates.
-- Developed brand-management features using custom post types, taxonomies, tags, and structured custom fields.
-- Implemented dynamic store directories with country, store type and brand filtering.
-- Created custom job-listing layouts, filters, taxonomies, and brand-related career sections.
-- Built reusable carousel, timeline, lookbook, reels, and content-display components.
-- Designed and implemented a custom AJAX search solution to deliver faster, more relevant search results across multiple content types.
-- Improved the search interface with dynamic result loading, keyword handling, and a smoother user experience.
-- Integrated responsive frontend behaviour using PHP, JavaScript, jQuery, Bootstrap, and WordPress APIs.
-- Worked closely with design, content, QA, and business teams to deliver enhancements and resolve production issues.
-- Maintained the platform through ongoing feature development and optimisation.
+#### Business outcomes
 
-## Outcome
+Visitors can browse brands, locate stores in their market and discover career opportunities from one site. Valiram’s content teams can manage those listings and publishing areas in WordPress, using shared templates when adding content.
 
-The result is a scalable and content-driven corporate platform that allows Valiram to manage multiple brands, markets, stores, careers, campaigns, and editorial content within a unified WordPress environment.
+#### My role and contributions
 
-The reusable architecture reduced the need for repeated page development, improved consistency across the website, and made future content and feature updates easier to manage as business requirements evolved.
+As part of my role at Valiram, I led WordPress development and collaborated with design, content, QA and business teams. I built reusable theme components, structured content templates, store and career filters, and the interface for live search. I also supported ongoing improvements and maintenance.
 
-The custom AJAX search also improved content discovery by allowing visitors to find relevant information more quickly through a faster, smoother, and more responsive search experience.
+My development work included custom WordPress plugins, dynamic page templates and reusable content modules such as carousels, timelines and lookbooks. I implemented the AJAX-powered search and worked with the team to refine filtering and keyword matching.

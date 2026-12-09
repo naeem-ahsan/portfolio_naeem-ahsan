@@ -51,6 +51,9 @@ onMounted(() => {
 
     if (options.history === 'push') history.pushState({ chapter: id }, '', `#${id}`);
     if (options.history === 'replace') history.replaceState({ chapter: id }, '', `#${id}`);
+    if (options.history === 'push' || options.history === 'replace') {
+      window.dispatchEvent(new Event('chapter:history-update'));
+    }
 
     if (options.focus && mediaQuery?.matches) {
       requestAnimationFrame(() => document.querySelector<HTMLElement>(`#heading-${id}`)?.focus());
@@ -102,11 +105,21 @@ onMounted(() => {
     }, { signal });
   });
 
-  document.querySelectorAll<HTMLElement>('[data-chapter-link]').forEach((link) => {
+  document.querySelectorAll<HTMLAnchorElement>('a[data-chapter-link]').forEach((link) => {
     link.addEventListener('click', (event) => {
-      if (!mediaQuery?.matches) return;
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const id = link.dataset.chapterLink as ChapterId;
       if (!chapterIds.has(id)) return;
+      if (link.hash.startsWith(`#${id}/`)) {
+        if (link.hash === location.hash) window.dispatchEvent(new Event('chapter:history-update'));
+        if (mediaQuery?.matches) {
+          activate(id, { focus: true });
+        } else {
+          requestAnimationFrame(() => document.querySelector<HTMLElement>(`#heading-${id}`)?.focus({ preventScroll: true }));
+        }
+        return;
+      }
+      if (!mediaQuery?.matches) return;
       event.preventDefault();
       activate(id, { history: 'push', focus: true });
     }, { signal });
