@@ -22,7 +22,7 @@ export interface NavigationItem {
   shortLabel: string;
 }
 
-export type ChapterId = 'about' | 'work' | 'experience' | 'skills' | 'contact';
+export type ChapterId = 'home' | 'services' | 'work' | 'process' | 'about' | 'faq' | 'contact';
 
 export interface SocialLink {
   label: string;
@@ -57,5 +57,6 @@ export interface EducationItem {
 
 export interface SkillGroup {
   title: string;
+  description: string;
   skills: string[];
 }

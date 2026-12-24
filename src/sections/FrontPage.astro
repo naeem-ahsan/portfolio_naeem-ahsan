@@ -1,0 +1,100 @@
+---
+import { navigation } from '../data/navigation';
+import { enquiryCTA } from '../data/enquiry';
+import { profile } from '../data/profile';
+const front = navigation[0];
+---
+
+<div class="hero">
+  <header class="hero-heading">
+    <p class="eyebrow">Part {front.numeral} · {front.label}</p>
+    <p class="eyebrow">{profile.freelanceTitle} · {profile.location}</p>
+    <h1 id="heading-home" class="chapter-title hero-title" tabindex="-1">Your business deserves a website that works as hard as you do.</h1>
+  </header>
+
+  <div class="hero-intro">
+    <div class="hero-copy">
+      <p class="prose-copy">I’m {profile.shortName}, a web developer based in Malaysia. Since 2020, I’ve built websites, e-commerce stores and custom web solutions that help businesses establish and grow their online presence.</p>
+      {profile.availability && <p class="hero-availability">{profile.availability}</p>}
+      <div class="about-actions">
+        <a class="action-link action-link--primary" href="#contact" data-chapter-link="contact">{enquiryCTA}</a>
+        <a class="link-arrow" href="#work" data-chapter-link="work">Explore My Work</a>
+      </div>
+    </div>
+
+    <figure class="about-portrait">
+      <img src={profile.portrait} width="640" height="800" alt="Portrait of Naeem Ahsan" loading="eager" />
+    </figure>
+  </div>
+
+  <div class="hero-credibility">
+    <ul class="hero-facts" aria-label="Experience and availability">
+      <li>{profile.yearsExperience} of professional web development</li>
+      <li>Based in {profile.location}</li>
+      <li>Local and international projects</li>
+      <li>WordPress, Shopify and custom web development</li>
+    </ul>
+    <p class="prose-copy">I’ve supported websites and e-commerce stores for regional and international retail brands.</p>
+    <a class="link-arrow" href="#services" data-chapter-link="services">Explore Services</a>
+  </div>
+</div>
+
+<style>
+  .hero { display: grid; gap: clamp(1.4rem, 3vw, 2.5rem); padding-bottom: clamp(2rem, 5vw, 4rem); }
+  .hero-heading { display: grid; gap: 0.75rem; }
+  .hero-heading .eyebrow { color: var(--color-ink-muted); }
+  .hero-title {
+    max-width: 19ch;
+    font-size: clamp(2.25rem, 5.2vw, 5.4rem);
+    line-height: 0.98;
+    text-transform: none;
+    text-wrap: balance;
+  }
+
+  .hero-intro { display: grid; align-items: start; gap: clamp(1rem, 2.5vw, 2rem); }
+  .hero-copy { display: grid; gap: 1rem; min-width: 0; max-width: 66ch; }
+  .hero-copy > p,
+  .hero-credibility > p { white-space: normal; }
+  .hero-availability {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--color-accent-dark);
+    font-size: 0.76rem;
+    font-weight: 600;
+  }
+  .hero-availability::before {
+    content: '';
+    flex: 0 0 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .about-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; }
+  .about-portrait { width: clamp(6rem, 13vw, 10rem); border: 1px solid var(--color-rule); }
+  .about-portrait img { aspect-ratio: 4 / 5; filter: grayscale(1); object-fit: cover; }
+  .hero-credibility { display: grid; gap: 0.85rem; }
+  .hero-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    border-top: 1px solid var(--color-rule);
+    list-style: none;
+  }
+  .hero-facts li {
+    min-width: 0;
+    padding: 0.75rem 1rem 0.75rem 0;
+    border-bottom: 1px solid var(--color-rule);
+    font-size: 0.75rem;
+    overflow-wrap: break-word;
+  }
+  .hero-credibility > p { color: var(--color-ink-muted); }
+  @media (max-width: 39.999rem) {
+    .hero-title { max-width: none; font-size: clamp(2rem, 8.5vw, 2.75rem); }
+    .hero-copy { gap: 0.75rem; }
+  }
+
+  @media (min-width: 40rem) {
+    .hero-intro { grid-template-columns: minmax(0, 1fr) auto; }
+  }
+
+</style>

@@ -1,13 +1,14 @@
 ---
 import { services } from '../data/services';
+import SectionHeading from '../components/astro/SectionHeading.astro';
+import { enquiryCTA } from '../data/enquiry';
 ---
 
-<section class="services-directory" aria-labelledby="services-heading">
-  <header class="services-heading">
-    <h2 id="services-heading" class="chapter-title">The Services Directory</h2>
-    <p class="services-subtitle">Practical digital solutions for businesses of all sizes.</p>
+<div class="services-directory" id="services-heading">
+  <SectionHeading id="services" kicker="Practical digital solutions for businesses of all sizes." />
+  <div class="services-heading">
     <p class="prose-copy">Whether you’re launching your first website, improving an existing platform or looking for reliable development support, I can help turn your requirements into practical, maintainable digital solutions.</p>
-  </header>
+  </div>
 
   <ol class="service-grid" role="list">
     {services.map((service, index) => (
@@ -18,23 +19,18 @@ import { services } from '../data/services';
         <ul class="service-deliverables">
           {service.deliverables.map((deliverable) => <li>{deliverable}</li>)}
         </ul>
-        <a class="link-arrow" href={`#contact/${service.id}`} data-chapter-link="contact">{service.action}</a>
+        <a class="link-arrow" href={`#contact/${service.id}`} data-chapter-link="contact">
+          {enquiryCTA}<span class="sr-only">: {service.title}</span>
+        </a>
       </li>
     ))}
   </ol>
   <p class="prose-copy service-quotation">I provide a project-based quotation after we discuss the scope.</p>
-</section>
+</div>
 
 <style>
-  .services-directory {
-    border-top: var(--rule-width) solid var(--color-rule);
-    padding-block: clamp(2rem, 5vw, 4rem);
-  }
-
-  .services-heading { display: grid; gap: var(--space-3); margin-bottom: var(--space-6); }
+  .services-heading { margin-block: var(--space-5); }
   .services-heading > p { max-width: 70ch; }
-  .services-heading h2 { scroll-margin-top: 6rem; }
-  .services-subtitle { color: var(--color-ink-muted); font-size: 0.94rem; }
   .service-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
@@ -69,7 +65,4 @@ import { services } from '../data/services';
   .service-entry .link-arrow { margin-top: auto; padding-block: var(--space-2); line-height: 1.4; }
   .service-quotation { margin-top: var(--space-4); color: var(--color-ink-muted); }
 
-  @media (min-width: 64rem) {
-    .services-heading h2 { scroll-margin-top: var(--space-4); }
-  }
 </style>

@@ -90,3 +90,9 @@
     transform: translateX(0);
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter-deck[data-enhanced="true"] :is(.chapter-panel, .chapter-tab, .chapter-content) {
+    transition: none;
+  }
+}

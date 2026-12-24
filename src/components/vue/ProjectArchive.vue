@@ -157,6 +157,11 @@ onMounted(() => {
   });
 
   studies.forEach((study) => {
+    study.querySelector('[data-chapter-link="contact"]')?.addEventListener('click', (event) => {
+      if (event instanceof MouseEvent && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+        hideStudy(false);
+      }
+    }, { signal });
     study.querySelectorAll<HTMLButtonElement>('[data-project-close]').forEach((button) => {
       button.addEventListener('click', closeStudy, { signal });
     });

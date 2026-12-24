@@ -1,18 +1,15 @@
 ---
-import SectionHeading from '../components/astro/SectionHeading.astro';
 import { experience } from '../data/experience';
 ---
 
-<SectionHeading id="experience" numeral="III" title="Career Archive" kicker="Experience · Responsibilities · Technologies" />
-
 <div class="experience-list">
-  {experience.sort((a, b) => a.order - b.order).map((item) => (
+  {[...experience].sort((a, b) => a.order - b.order).map((item) => (
     <details class="experience-entry">
       <summary>
         <span class="experience-period">{item.startDate}—{item.endDate}</span>
         <span class="experience-role">{item.title}</span>
         <span class="experience-company">{item.company}</span>
-        <span class="experience-action" aria-hidden="true">Expand +</span>
+        <span class="experience-action" aria-hidden="true"></span>
       </summary>
       <div class="experience-body prose-copy">
         <p>{item.summary}</p>
@@ -35,16 +32,12 @@ import { experience } from '../data/experience';
     border-top: 1px solid var(--color-rule);
   }
 
-  .experience-entry:first-child {
-    border-top: 0;
-  }
-
   summary {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.5rem;
-    min-height: 4rem;
-    padding: 1.25rem 0;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-1) var(--space-3);
+    padding-block: var(--space-4);
+    scroll-margin-top: 6rem;
     cursor: pointer;
     list-style: none;
   }
@@ -62,19 +55,22 @@ import { experience } from '../data/experience';
 
   .experience-role {
     font-family: var(--font-display);
-    font-size: clamp(1.7rem, 3vw, 2.7rem);
-    text-transform: uppercase;
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
+    line-height: 1.15;
   }
 
-  .experience-action { color: var(--color-accent-dark); }
+  .experience-action { grid-area: 1 / 2 / 4; align-self: center; color: var(--color-accent-dark); font-size: 1.35rem; }
+  .experience-action::before { content: '+'; }
+  details[open] .experience-action::before { content: '−'; }
   .experience-body { display: grid; gap: 1rem; max-width: 52rem; padding: 0 0 2rem; }
   .experience-body ul { display: grid; gap: 0.65rem; padding-left: 1.3rem; }
   .placeholder-note { color: var(--color-accent-dark); }
 
-  @media (min-width: 48rem) {
+  @container (min-width: 42rem) {
     summary {
-      grid-template-columns: 0.8fr 1.5fr 1.2fr auto;
+      grid-template-columns: 10rem 1.25fr 1fr auto;
       align-items: center;
     }
+    .experience-action { grid-area: auto; }
   }
 </style>

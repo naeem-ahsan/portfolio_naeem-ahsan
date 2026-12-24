@@ -1,6 +1,7 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 import SectionHeading from '../components/astro/SectionHeading.astro';
+import { enquiryCTA } from '../data/enquiry';
 
 interface Props {
   projects: CollectionEntry<'projects'>[];
@@ -32,8 +33,6 @@ const getCoverAlt = (project: CollectionEntry<'projects'>) => project.data.cover
 
 <SectionHeading
   id="work"
-  numeral="II"
-  title="Selected Work"
   kicker="Real projects. Practical solutions. Purposeful development."
 />
 
@@ -117,12 +116,12 @@ const getCoverAlt = (project: CollectionEntry<'projects'>) => project.data.cover
     <section aria-labelledby="work-experience-heading">
       <h3 id="work-experience-heading">Experience Behind the Work</h3>
       <p class="prose-copy">Through my roles at Valiram and Crave Asia, I’ve contributed to websites, storefronts and regional launches for established local and international brands, including Swiss Watch, Steve Madden, GODIVA, DIOR and Jo Malone. I worked alongside design, content, QA and business teams on these projects.</p>
-      <a class="link-arrow" href="#experience" data-chapter-link="experience">View career experience</a>
+      <a class="link-arrow" href="#experience" data-chapter-link="about">View career experience</a>
     </section>
 
     <section class="work-enquiry" aria-labelledby="work-enquiry-heading">
       <h3 id="work-enquiry-heading">Have a similar project in mind?</h3>
-      <a class="action-link action-link--primary" href="#contact" data-chapter-link="contact">Let’s discuss how I can help</a>
+      <a class="action-link action-link--primary" href="#contact" data-chapter-link="contact">{enquiryCTA}</a>
     </section>
   </div>
 
@@ -184,6 +183,7 @@ const getCoverAlt = (project: CollectionEntry<'projects'>) => project.data.cover
             <h4>Technology stack</h4>
             <p>{project.data.technologies.join(' · ')}</p>
           </div>
+          <a class="action-link action-link--primary" href="#contact" data-chapter-link="contact">{enquiryCTA}</a>
         </div>
       </article>
     ))}
@@ -304,6 +304,7 @@ const getCoverAlt = (project: CollectionEntry<'projects'>) => project.data.cover
   .project-metadata dd { font-size: 0.76rem; overflow-wrap: anywhere; }
   .case-study-cover { width: 100%; margin-block: 2rem; border: 1px solid var(--color-rule); filter: grayscale(1); }
   .case-study-prose { display: grid; max-width: 52rem; gap: 1rem; }
+  .case-study-shell > .action-link { margin-top: var(--space-6); }
   .case-study-prose :global(h4) { margin: 1.5rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--color-rule); font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 400; line-height: 1.08; overflow-wrap: anywhere; text-transform: uppercase; }
   .case-study-prose :global(ul) { display: grid; gap: 0.6rem; padding-inline-start: 1.2rem; list-style: disc; }
   .case-study-prose :global(.case-study-screenshot img) { width: 100%; height: auto; border: 1px solid var(--color-rule); }

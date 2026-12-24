@@ -13,11 +13,7 @@ export const profile: Profile = {
   cvUrl: '/resume/naeem-cv_2026.pdf',
   portrait: '/images/portrait/portrait-naeem.png',
   biography:
-    `My work spans WordPress, Shopify, PHP, JavaScript, TypeScript, Vue, and modern frontend development. I specialise in turning business and campaign requirements into fast, maintainable digital experiences—from custom themes and plugins to Shopify enhancements, campaign registration systems, reusable components, and automated testing workflows.
-
-    I currently work at Valiram, where I support digital platforms across luxury retail and e-commerce brands, including Swiss Watch, Godiva, Steve Madden, and Valiram 247. Previously, I worked on regional digital initiatives for brands such as DIOR, Jo Malone, Estée Lauder, Clinique, and MAC across Asia-Pacific markets.
-
-    I care about clean implementation, practical architecture, performance, usability, and building systems that remain manageable for both developers and content teams.`,
+    'I’m Naeem Ahsan, a web developer based in Kuala Lumpur. At Valiram and Crave Asia, I’ve worked with design, content and QA teams on retail websites, online stores and regional campaigns. In my freelance work, I help businesses build sites their teams can manage and improve over time.',
   yearsExperience: '5+ years',
   primaryFocus: 'CMS, e-commerce and content-driven web applications',
   workingStyle: 'Maintainable systems, clear collaboration and pragmatic delivery',

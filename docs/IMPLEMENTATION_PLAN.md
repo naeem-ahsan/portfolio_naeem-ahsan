@@ -486,4 +486,18 @@ After Naeem confirmed completion, the Shopify CRM Loyalty App moved into Selecte
 
 After Naeem supplied the INVITE by Valiram screenshots, the dashboard became the project cover and the checkout extension became a captioned figure in the case study. The copy now explains points balances, tier progress and checkout redemption. `npm run check` and `npm run build` passed, and both PNGs and their references were verified in the static output.
 
+Step 05 adds Process & FAQ as Part III after Selected Work, accessible from the chapter tabs and Portfolio Index at `#process`. From Brief to Launch presents five stages on a responsive timeline. The Question Desk uses native disclosures for eleven questions, followed by a project enquiry link. Both sections use `src/data/process.ts`. Existing chapter and project URLs are unchanged.
+
+`npm run check` and `npm run build` passed. Local Chrome checks at 320, 375, 768, 1023, 1024, 1200 and 1440px verified chapter widths, index navigation, visible keyboard focus, Tab/Shift+Tab, Enter/Space, Contact and back navigation. With JavaScript disabled, a keyboard-opened answer exposed its expanded state in the accessibility tree.
+
+Step 06 replaces Final Edition with “Let’s Build Something Together.” The enquiry form shares its service options, optional budget ranges and validation with a Cloudflare Worker. “Discuss Your Project” now links the hero, service listings, navigation and case studies to Contact. Service links preselect an option and update the direct email and WhatsApp drafts. Download CV remains in About.
+
+The recorded Workers Builds deployment now needs the Worker entry point and bindings in `wrangler.jsonc`, not just a static asset upload. Follow [Project enquiry setup](../README.md#project-enquiry-setup) for Resend domain verification, runtime secrets, rate limits and the preview delivery test. No real messages were sent or deployment performed during implementation.
+
+Local validation: Astro checks and build, five Node test groups with mocked provider responses, and Chrome checks at nine widths from 320 to 1920px against Wrangler. Checks covered field labels, required-field focus, six service links, direct contact without JS, case-study exit/history, retained drafts without credentials and HTTP 429 responses. Live credentials, inbox delivery and production routing remain unverified.
+
+Step 07 reorganises the site into Home, Services, Work, Process, About, FAQ and Contact. The shared navigation data sets the order, chapter numerals and editorial titles. Home is the new opening chapter. About contains the introduction, secondary CV link, expandable Career Archive, four capability groups in Classifieds & Skills, and Education. The index pairs plain-language labels with editorial titles and marks the current chapter.
+
+Existing project and service URLs remain unchanged. `#about` now leads to the biography, `#introduction` redirects to `#home`, and `#experience` and `#skills` target their About subsections. Local checks passed for Astro diagnostics, static build, five enquiry test groups and Chrome layouts at ten widths (320–1920px). Browser checks covered menu and keyboard navigation, mobile reading state, old anchors, all four project hashes, history, service preselection, reduced motion and the mobile index without JavaScript. No deployment.
+
 All implementation milestones are complete. Publication remains gated by the personal-content checklist in the README: approved portrait, biography, experience label and availability, project facts/screenshots/outcomes, canonical domain, and Open Graph image.

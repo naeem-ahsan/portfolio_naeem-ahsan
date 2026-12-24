@@ -3,7 +3,6 @@ interface Service {
   title: string;
   benefit: string;
   deliverables: readonly string[];
-  action: string;
 }
 
 export const services: readonly Service[] = [
@@ -19,7 +18,6 @@ export const services: readonly Service[] = [
       'Layouts that work on phones, tablets and desktops',
       'Easy-to-manage content',
     ],
-    action: 'Discuss a new website',
   },
   {
     id: 'ecommerce-development',
@@ -33,7 +31,6 @@ export const services: readonly Service[] = [
       'Custom features for your store',
       'Improvements to browsing and buying',
     ],
-    action: 'Discuss your online store',
   },
   {
     id: 'website-redesign',
@@ -46,7 +43,6 @@ export const services: readonly Service[] = [
       'Modernised page layouts',
       'Simpler ways to edit and publish content',
     ],
-    action: 'Discuss a redesign',
   },
   {
     id: 'custom-development',
@@ -60,7 +56,6 @@ export const services: readonly Service[] = [
       'Reusable page sections and features',
       'Tailored tools for your business needs',
     ],
-    action: 'Discuss a custom feature',
   },
   {
     id: 'website-performance',
@@ -74,7 +69,6 @@ export const services: readonly Service[] = [
       'Layout fixes for different screen sizes',
       'Usability improvements',
     ],
-    action: 'Get help fixing your site',
   },
   {
     id: 'maintenance-support',
@@ -88,6 +82,5 @@ export const services: readonly Service[] = [
       'Preventive maintenance',
       'Long-term development support',
     ],
-    action: 'Discuss ongoing support',
   },
 ];

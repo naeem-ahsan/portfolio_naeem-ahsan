@@ -17,7 +17,7 @@ onMounted(() => {
     document.querySelector<HTMLElement>('.desktop-footer'),
   ].filter((item): item is HTMLElement => Boolean(item));
   let returnFocus: HTMLElement | null = null;
-  let returnHash = '#about';
+  let returnHash = '#home';
 
   document.documentElement.dataset.indexEnhanced = 'true';
   if (closeButton) closeButton.hidden = false;
@@ -37,7 +37,7 @@ onMounted(() => {
   const open = (options: { push?: boolean; trigger?: HTMLElement | null } = {}) => {
     if (panel.dataset.open === 'true') return;
     returnFocus = options.trigger ?? document.activeElement as HTMLElement | null;
-    if (window.location.hash !== '#index') returnHash = window.location.hash || '#about';
+    if (window.location.hash !== '#index') returnHash = window.location.hash || '#home';
     panel.dataset.open = 'true';
     panel.setAttribute('role', 'dialog');
     panel.setAttribute('aria-modal', 'true');
@@ -77,16 +77,7 @@ onMounted(() => {
 
   panel.addEventListener('click', (event) => {
     const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
-    if (!link) return;
-    const chapter = link.dataset.chapterLink;
-    if (chapter && !window.matchMedia('(min-width: 64rem)').matches) {
-      event.preventDefault();
-      hide(false);
-      history.pushState({ chapter }, '', `#${chapter}`);
-      document.querySelector<HTMLElement>(`#${chapter}`)?.scrollIntoView();
-      requestAnimationFrame(() => document.querySelector<HTMLElement>(`#heading-${chapter}`)?.focus());
-      return;
-    }
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     hide(false);
   }, { signal });
 

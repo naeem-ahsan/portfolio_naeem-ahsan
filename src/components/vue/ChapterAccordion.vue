@@ -8,11 +8,18 @@ let abortController: AbortController | undefined;
 let mediaQuery: MediaQueryList | undefined;
 
 const chapterIds = new Set(props.chapters.map((chapter) => chapter.id));
-const defaultChapter = props.chapters[0]?.id ?? 'about';
+const defaultChapter = props.chapters[0]?.id ?? 'home';
+
+function hashTarget() {
+  const hash = location.hash.slice(1);
+  const alias = hash === 'heading-experience' || hash === 'heading-skills' ? hash.slice(8) : hash;
+  return document.getElementById(alias);
+}
 
 function chapterFromHash(): ChapterId | null {
-  const value = window.location.hash.slice(1).split('/')[0];
-  return chapterIds.has(value as ChapterId) ? (value as ChapterId) : null;
+  const value = location.hash.slice(1).split('/')[0];
+  if (chapterIds.has(value as ChapterId)) return value as ChapterId;
+  return (hashTarget()?.closest<HTMLElement>('[data-chapter]')?.dataset.chapter as ChapterId) ?? null;
 }
 
 onMounted(() => {
@@ -25,8 +32,14 @@ onMounted(() => {
   const panels = Array.from(deck.querySelectorAll<HTMLElement>('[data-chapter]'));
   const tabs = Array.from(deck.querySelectorAll<HTMLButtonElement>('[data-chapter-tab]'));
 
+  const indexLinks = document.querySelectorAll<HTMLElement>('[data-index-chapter]');
+
   const setPanelState = (activeId: ChapterId) => {
     deck.dataset.activeChapter = activeId;
+    indexLinks.forEach(link => {
+      if (link.dataset.indexChapter === activeId) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
     panels.forEach((panel) => {
       const active = panel.dataset.chapter === activeId;
       panel.dataset.active = String(active);
@@ -44,51 +57,66 @@ onMounted(() => {
     });
   };
 
-  const activate = (id: ChapterId, options: { history?: 'push' | 'replace' | 'none'; focus?: boolean } = {}) => {
+  const activate = (id: ChapterId, hash = '#' + id) => {
     setPanelState(id);
-    const chapter = props.chapters.find((item) => item.id === id);
-    announcement.value = chapter ? `${chapter.label} chapter opened` : '';
+    const chapter = props.chapters.find(item => item.id === id);
+    announcement.value = chapter ? `${chapter.shortLabel} chapter opened` : '';
+    if (location.hash !== hash) history.pushState({ chapter: id }, '', hash);
+    window.dispatchEvent(new Event('chapter:history-update'));
 
-    if (options.history === 'push') history.pushState({ chapter: id }, '', `#${id}`);
-    if (options.history === 'replace') history.replaceState({ chapter: id }, '', `#${id}`);
-    if (options.history === 'push' || options.history === 'replace') {
-      window.dispatchEvent(new Event('chapter:history-update'));
-    }
-
-    if (options.focus && mediaQuery?.matches) {
-      requestAnimationFrame(() => document.querySelector<HTMLElement>(`#heading-${id}`)?.focus());
-    }
-  };
-
-  const applyMode = () => {
-    if (mediaQuery?.matches) {
-      deck.dataset.enhanced = 'true';
-      activate(chapterFromHash() ?? (deck.dataset.activeChapter as ChapterId) ?? defaultChapter);
-    } else {
-      delete deck.dataset.enhanced;
-      panels.forEach((panel) => {
-        const content = panel.querySelector<HTMLElement>('[data-chapter-content]');
-        if (content) {
-          content.inert = false;
-          content.removeAttribute('aria-hidden');
-        }
-      });
-    }
+    requestAnimationFrame(() => {
+      const heading = document.getElementById('heading-' + id);
+      const target = hashTarget();
+      if (target?.matches('h3[tabindex]')) {
+        target.scrollIntoView({ block: 'start' });
+        target.focus({ preventScroll: true });
+      } else {
+        if (mediaQuery?.matches) heading?.closest('[data-chapter-content]')?.scrollTo(0, 0);
+        else document.getElementById(id)?.scrollIntoView();
+        heading?.focus({ preventScroll: true });
+      }
+    });
   };
 
   const syncFromHistory = () => {
-    if (window.location.hash === '#index') return;
+    if (location.hash === '#index') return;
+    const intro = location.hash === '#introduction';
+    if (intro) history.replaceState({ chapter: defaultChapter }, '', '#' + defaultChapter);
     const id = chapterFromHash() ?? defaultChapter;
-    if (window.location.hash === '#introduction') {
-      history.replaceState({ chapter: defaultChapter }, '', `#${defaultChapter}`);
+    setPanelState(id);
+    const target = hashTarget();
+    if (target?.matches('h3[tabindex]') || intro) {
+      requestAnimationFrame(() => target?.scrollIntoView({ block: 'start' }));
+    } else if (mediaQuery?.matches && location.hash === '#' + id) {
+      document.getElementById('chapter-panel-' + id)?.scrollTo(0, 0);
     }
-    activate(id, { history: 'none', focus: false });
+  };
+
+  // Mobile reading updates the index without rewriting the visitor’s URL.
+  let scheduled = false;
+  const trackReading = () => {
+    if (mediaQuery?.matches || scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(() => {
+      scheduled = false;
+      if (mediaQuery?.matches || document.body.classList.contains('is-scroll-locked')) return;
+      const current = panels.findLast(panel => panel.getBoundingClientRect().top <= Math.max(100, innerHeight * 0.3));
+      const id = current?.dataset.chapter as ChapterId | undefined;
+      if (id && id !== deck.dataset.activeChapter) setPanelState(id);
+    });
+  };
+
+  const applyMode = () => {
+    if (mediaQuery?.matches) deck.dataset.enhanced = 'true';
+    else delete deck.dataset.enhanced;
+    syncFromHistory();
+    trackReading();
   };
 
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => {
       const id = tab.dataset.chapterTab as ChapterId;
-      activate(id, { history: 'push', focus: true });
+      activate(id);
     }, { signal });
 
     tab.addEventListener('keydown', (event) => {
@@ -101,7 +129,7 @@ onMounted(() => {
       event.preventDefault();
       const target = tabs[nextIndex];
       const id = target?.dataset.chapterTab as ChapterId | undefined;
-      if (id) activate(id, { history: 'push', focus: true });
+      if (id) activate(id);
     }, { signal });
   });
 
@@ -110,18 +138,8 @@ onMounted(() => {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const id = link.dataset.chapterLink as ChapterId;
       if (!chapterIds.has(id)) return;
-      if (link.hash.startsWith(`#${id}/`)) {
-        if (link.hash === location.hash) window.dispatchEvent(new Event('chapter:history-update'));
-        if (mediaQuery?.matches) {
-          activate(id, { focus: true });
-        } else {
-          requestAnimationFrame(() => document.querySelector<HTMLElement>(`#heading-${id}`)?.focus({ preventScroll: true }));
-        }
-        return;
-      }
-      if (!mediaQuery?.matches) return;
       event.preventDefault();
-      activate(id, { history: 'push', focus: true });
+      activate(id, link.hash);
     }, { signal });
   });
 
@@ -129,11 +147,7 @@ onMounted(() => {
   window.addEventListener('hashchange', syncFromHistory, { signal });
   mediaQuery.addEventListener('change', applyMode, { signal });
 
-  const initial = chapterFromHash() ?? defaultChapter;
-  if (window.location.hash === '#introduction') {
-    history.replaceState({ chapter: defaultChapter }, '', `#${defaultChapter}`);
-  }
-  setPanelState(initial);
+  window.addEventListener('scroll', trackReading, { passive: true, signal });
   applyMode();
 });
 
