@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title">
+  <title id="title">The Naeem Edition — Naeem Ahsan, Freelance Web Developer</title>
+  <rect width="1200" height="630" fill="#f2efe7"/>
+  <rect x="1060" width="140" height="630" fill="#d6382f"/>
+  <path d="M0 88h1200M0 542h1200" stroke="#aaa49a"/>
+  <g font-family="monospace" font-size="24" letter-spacing="3" fill="#11100e">
+    <text x="62" y="57">THE NAEEM EDITION</text>
+    <text x="62" y="368" fill="#ad2922">FREELANCE WEB DEVELOPER</text>
+    <text x="62" y="419">WORDPRESS · SHOPIFY · CUSTOM WEBSITES</text>
+    <text x="62" y="597">KUALA LUMPUR, MALAYSIA</text>
+  </g>
+  <text x="56" y="285" font-family="Georgia,serif" font-size="112" fill="#11100e">NAEEM AHSAN</text>
+</svg>

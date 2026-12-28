@@ -14,6 +14,9 @@ onMounted(() => {
   const background = [
     document.querySelector<HTMLElement>('#main-content'),
     document.querySelector<HTMLElement>('.mobile-header'),
+    document.querySelector<HTMLElement>('.mobile-footer'),
+    document.querySelector<HTMLElement>('.index-rail'),
+    document.querySelector<HTMLElement>('.skip-link'),
     document.querySelector<HTMLElement>('.desktop-footer'),
   ].filter((item): item is HTMLElement => Boolean(item));
   let returnFocus: HTMLElement | null = null;
@@ -50,7 +53,7 @@ onMounted(() => {
   const hide = (restoreFocus = true) => {
     if (panel.dataset.open !== 'true') return;
     delete panel.dataset.open;
-    panel.removeAttribute('role');
+    panel.setAttribute('role', 'region');
     panel.removeAttribute('aria-modal');
     document.body.classList.remove('is-scroll-locked');
     setBackgroundInert(false);
@@ -102,7 +105,8 @@ onMounted(() => {
   }, { signal });
 
   window.addEventListener('keydown', (event) => {
-    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k' &&
+        !document.querySelector('[data-case-study][data-open]')) {
       event.preventDefault();
       open({ push: true, trigger: document.activeElement as HTMLElement | null });
     }
@@ -124,4 +128,4 @@ onUnmounted(() => {
 });
 </script>
 
-<template><span class="sr-only">Portfolio Index controls loaded</span></template>
+<template></template>

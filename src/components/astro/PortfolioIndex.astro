@@ -15,6 +15,7 @@ interface Props {
 const { featuredProjects } = Astro.props;
 ---
 
+<nav aria-label="Portfolio menu">
 <a
   class="index-rail"
   href="#index"
@@ -24,8 +25,9 @@ const { featuredProjects } = Astro.props;
 >
   <span>Portfolio Index</span>
 </a>
+</nav>
 
-<aside id="portfolio-index-dialog" class="portfolio-index-panel" aria-labelledby="portfolio-index-title">
+<div id="portfolio-index-dialog" class="portfolio-index-panel" role="region" aria-labelledby="portfolio-index-title">
   <span id="index" aria-hidden="true"></span>
   <header>
     <div>
@@ -75,9 +77,14 @@ const { featuredProjects } = Astro.props;
       </ul>
     </section>
   </div>
-</aside>
+</div>
 
 <style>
+  .portfolio-index-panel :focus-visible,
+  .index-rail:focus-visible {
+    outline-color: var(--color-accent-text);
+  }
+  .index-rail:focus-visible { outline-offset: -5px; }
   .index-rail {
     display: none;
   }
@@ -124,6 +131,8 @@ const { featuredProjects } = Astro.props;
   }
 
   button {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
     align-self: start;
     padding: 0.3rem 0.8rem;
     border: 1px solid currentColor;

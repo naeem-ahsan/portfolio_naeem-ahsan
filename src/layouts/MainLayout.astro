@@ -4,41 +4,54 @@ import '../styles/chapters.css';
 import { profile } from '../data/profile';
 import { skillGroups } from '../data/skills';
 import { socialLinks } from '../data/socialLinks';
+import { services } from '../data/services';
+import { imageURL } from '../data/images';
+import displayFont from '@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-wght-normal.woff2?url';
+import bodyFont from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
 
 interface Props {
   title: string;
   description: string;
-  image?: string;
 }
 
 const {
   title,
   description,
-  image = '/og/portfolio-placeholder.svg',
 } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://example.com');
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = new URL('/og/naeem-ahsan.png', canonical);
+const imageAlt = 'The Naeem Edition — Naeem Ahsan, freelance WordPress and Shopify developer in Kuala Lumpur, Malaysia';
+const person = new URL('#naeem', canonical).href;
 const approvedSameAs = socialLinks
   .filter((link) => link.external && !link.placeholder)
   .map((link) => link.href);
-const structuredData = {
-  '@context': 'https://schema.org',
+const developer = {
   '@type': 'Person',
+  '@id': person,
   name: profile.name,
-  jobTitle: profile.professionalTitle,
-  email: profile.email,
-  telephone: profile.phone,
-  url: canonical.origin,
+  jobTitle: profile.freelanceTitle,
+  url: canonical.href,
+  image: new URL(imageURL(profile.portrait, 320), canonical).href,
   homeLocation: {
     '@type': 'Place',
     name: profile.location,
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Kuala Lumpur',
-      addressCountry: 'MY',
-    },
   },
   knowsAbout: skillGroups.flatMap((group) => group.skills),
   ...(approvedSameAs.length > 0 ? { sameAs: approvedSameAs } : {}),
+};
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    developer,
+    ...services.map(service => ({
+      '@type': 'Service',
+      '@id': new URL('#service-' + service.id, canonical).href,
+      name: service.title,
+      description: service.benefit,
+      provider: { '@id': person },
+      areaServed: ['Malaysia', 'International'],
+    })),
+  ],
 };
 ---
 
@@ -52,18 +65,26 @@ const structuredData = {
     <meta name="theme-color" content="#f2efe7" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href={canonical} />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin="anonymous" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="The Naeem Edition" />
+    <meta property="og:locale" content="en_MY" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL(image, canonical)} />
-    <meta property="og:image:alt" content="Naeem Ahsan — Web Application Developer" />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={new URL(image, canonical)} />
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData).replaceAll('<', '\\u003c')} />
     <title>{title}</title>
   </head>
   <body>

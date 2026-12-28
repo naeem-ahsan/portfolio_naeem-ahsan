@@ -500,4 +500,18 @@ Step 07 reorganises the site into Home, Services, Work, Process, About, FAQ and 
 
 Existing project and service URLs remain unchanged. `#about` now leads to the biography, `#introduction` redirects to `#home`, and `#experience` and `#skills` target their About subsections. Local checks passed for Astro diagnostics, static build, five enquiry test groups and Chrome layouts at ten widths (320–1920px). Browser checks covered menu and keyboard navigation, mobile reading state, old anchors, all four project hashes, history, service preselection, reduced motion and the mobile index without JavaScript. No deployment.
 
-All implementation milestones are complete. Publication remains gated by the personal-content checklist in the README: approved portrait, biography, experience label and availability, project facts/screenshots/outcomes, canonical domain, and Open Graph image.
+Step 08 deferred by request. No Upwork edition is present to audit. Direct contact on the main site is intentional. No analytics integration was found and no tracking was added.
+
+Step 09 — SEO, performance, accessibility and conversion QA is complete locally. The site remains one static HTML page with seven chapters and four case studies. Its title, description, canonical, sitemap, robots file and social metadata target naeemahsan.com. The build generates responsive WebP assets and a branded PNG. JSON-LD describes one person and the six published services. The career timeline supports “since 2020”; gaps preclude a verified six-year claim.
+
+| Lighthouse 12.8.2, local Astro preview | Performance | Accessibility | Best practices | SEO | LCP | CLS | Transfer |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Mobile before | 74 | 100 | 96 | 100 | 10.81 s | 0.0012 | 1,956,211 B |
+| Mobile after | 99 | 100 | 100 | 100 | 1.67 s | 0 | 152,382 B |
+| Desktop after | 100 | 100 | 100 | 100 | 0.49 s | 0.00076 | 220,554 B |
+
+These are individual lab runs, not production or field data. The mobile audit still identifies render-blocking CSS. Preserve the shared styles and measure the deployed site before splitting CSS. The static document retains full case studies for progressive enhancement.
+
+Validation: `npm run check`, `npm run build`, `git diff --check` and all five enquiry test groups passed. No lint script is defined. Chrome covered 375, 430, 768, 1024 and 1440px; interaction checks at 375 and 1440px included the six service links, four case studies, email/WhatsApp URL contents, index, filters, disclosure controls, focus handling and enquiry states with mocked responses. All 38 internal anchors resolved; 136 IDs were unique. Axe checks found no violations in the sampled mobile, desktop and overlay states after fixes. Text contrast on paper: ink 16.55:1, secondary text 4.81:1, dark accent 5.86:1. Light text on the red index is 4.53:1.
+
+Before publication: review the personal-content checklist, verify LinkedIn manually (HTTP 999 on automated request), configure and test actual delivery using the [Worker setup](../README.md#project-enquiry-setup), and test a screen reader and physical devices. After an approved release, check the live canonical and share preview, validate structured data and submit the sitemap. No production deployment performed.

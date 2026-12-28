@@ -7,12 +7,12 @@ import { enquiryCTA } from '../data/enquiry';
 <div class="services-directory" id="services-heading">
   <SectionHeading id="services" kicker="Practical digital solutions for businesses of all sizes." />
   <div class="services-heading">
-    <p class="prose-copy">Whether you’re launching your first website, improving an existing platform or looking for reliable development support, I can help turn your requirements into practical, maintainable digital solutions.</p>
+    <p class="prose-copy">From a first business website to an online store, I help clients in Malaysia and overseas launch new sites and improve the ones they already have.</p>
   </div>
 
   <ol class="service-grid" role="list">
     {services.map((service, index) => (
-      <li class="service-entry">
+      <li class="service-entry" id={`service-${service.id}`}>
         <p class="eyebrow service-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</p>
         <h3>{service.title}</h3>
         <p class="prose-copy">{service.benefit}</p>

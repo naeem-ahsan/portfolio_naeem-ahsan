@@ -37,6 +37,12 @@ onMounted(() => {
     const title = row.dataset.title;
     if (preview) preview.hidden = !source;
     if (previewImage && source && title) {
+      const thumbnail = row.querySelector<HTMLImageElement>('.project-thumbnail');
+      for (const dimension of ['width', 'height']) {
+        const size = thumbnail?.getAttribute(dimension);
+        if (size) previewImage.setAttribute(dimension, size);
+        else previewImage.removeAttribute(dimension);
+      }
       previewImage.src = source;
       previewImage.alt = coverAlt ?? `Project cover for ${title}`;
     }
@@ -67,7 +73,9 @@ onMounted(() => {
   });
 
   const slugFromHash = () => {
-    const [chapter, slug] = window.location.hash.slice(1).split('/');
+    const hash = window.location.hash.slice(1);
+    if (hash.startsWith('case-study-')) return hash.slice('case-study-'.length);
+    const [chapter, slug] = hash.split('/');
     return chapter === 'work' && slug ? slug : null;
   };
 
@@ -84,6 +92,7 @@ onMounted(() => {
     document.querySelector<HTMLElement>('.mobile-footer'),
     document.querySelector<HTMLElement>('.desktop-footer'),
     document.querySelector<HTMLElement>('.index-rail'),
+    document.querySelector<HTMLElement>('.skip-link'),
   ].filter((item): item is HTMLElement => Boolean(item));
 
   const setBackgroundInert = (inert: boolean) => {
@@ -106,7 +115,7 @@ onMounted(() => {
   const hideStudy = (restoreFocus = true) => {
     if (!activeStudy) return;
     delete activeStudy.dataset.open;
-    activeStudy.removeAttribute('role');
+    activeStudy.setAttribute('role', 'region');
     activeStudy.removeAttribute('aria-modal');
     activeStudy.removeAttribute('tabindex');
     activeStudy = null;
@@ -150,7 +159,7 @@ onMounted(() => {
   openLinks.forEach((link) => {
     link.addEventListener('click', (event) => {
       const slug = link.dataset.projectOpen;
-      if (!slug || !getStudy(slug)) return;
+      if (!slug || !getStudy(slug) || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       openStudy(slug, { push: true, trigger: link });
     }, { signal });

@@ -25,5 +25,4 @@ export const placeholderChecklist = [
   'Years of experience',
   'Availability statement',
   'Project descriptions, outcomes, links and screenshots',
-  'Canonical domain and Open Graph image',
 ] as const;

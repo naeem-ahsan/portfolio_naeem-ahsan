@@ -2,6 +2,7 @@
 import { navigation } from '../data/navigation';
 import { enquiryCTA } from '../data/enquiry';
 import { profile } from '../data/profile';
+import { imageURL } from '../data/images';
 const front = navigation[0];
 ---
 
@@ -14,7 +15,7 @@ const front = navigation[0];
 
   <div class="hero-intro">
     <div class="hero-copy">
-      <p class="prose-copy">I’m {profile.shortName}, a web developer based in Malaysia. Since 2020, I’ve built websites, e-commerce stores and custom web solutions that help businesses establish and grow their online presence.</p>
+      <p class="prose-copy">I’m {profile.shortName}, a freelance web developer in Kuala Lumpur, Malaysia. I build WordPress websites and Shopify stores for small businesses and growing teams. I also redesign existing sites and provide ongoing support.</p>
       {profile.availability && <p class="hero-availability">{profile.availability}</p>}
       <div class="about-actions">
         <a class="action-link action-link--primary" href="#contact" data-chapter-link="contact">{enquiryCTA}</a>
@@ -23,7 +24,8 @@ const front = navigation[0];
     </div>
 
     <figure class="about-portrait">
-      <img src={profile.portrait} width="640" height="800" alt="Portrait of Naeem Ahsan" loading="eager" />
+      <img src={imageURL(profile.portrait, 160)} srcset={`${imageURL(profile.portrait, 320)} 2x`}
+        width="160" height="200" alt="Portrait of Naeem Ahsan" loading="eager" fetchpriority="high" />
     </figure>
   </div>
 

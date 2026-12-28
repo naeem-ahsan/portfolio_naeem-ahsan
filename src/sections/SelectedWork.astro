@@ -2,6 +2,7 @@
 import { render, type CollectionEntry } from 'astro:content';
 import SectionHeading from '../components/astro/SectionHeading.astro';
 import { enquiryCTA } from '../data/enquiry';
+import { projectImage } from '../data/images';
 
 interface Props {
   projects: CollectionEntry<'projects'>[];
@@ -14,12 +15,13 @@ const renderedProjects = await Promise.all(
     return {
       project,
       Content,
+      cover: await projectImage(project.data.coverImage),
       slug: project.data.slug ?? project.id,
     };
   }),
 );
 const categories = [...new Set(projects.map((project) => project.data.category))];
-const initialPreview = renderedProjects.find(({ project }) => project.data.coverImage)?.project;
+const initialPreview = renderedProjects.find(({ cover }) => cover);
 const engagementLabels = {
   freelance: 'Independent freelance project',
   employer: 'Employer project',
@@ -37,7 +39,7 @@ const getCoverAlt = (project: CollectionEntry<'projects'>) => project.data.cover
 />
 
 <div id="project-archive" class="project-archive">
-  <div class="project-filters" data-project-filters hidden aria-label="Filter projects">
+  <div class="project-filters" data-project-filters hidden role="group" aria-label="Filter projects">
     <p class="eyebrow">Filter archive</p>
     <div class="filter-buttons">
       {['All', ...categories].map((category) => (
@@ -54,13 +56,13 @@ const getCoverAlt = (project: CollectionEntry<'projects'>) => project.data.cover
 
   <div class="project-browser">
     <div class="project-list" data-project-list>
-      {renderedProjects.map(({ project, slug }, index) => (
+      {renderedProjects.map(({ project, slug, cover }, index) => (
         <article
           class="project-row"
           data-project-row
           data-category={project.data.category}
           data-slug={slug}
-          data-cover={project.data.coverImage}
+          data-cover={cover?.preview}
           data-cover-alt={getCoverAlt(project)}
           data-title={project.data.title}
         >
@@ -77,20 +79,20 @@ const getCoverAlt = (project: CollectionEntry<'projects'>) => project.data.cover
             )}
             <p class="project-technologies">{project.data.technologies.join(' · ')}</p>
             <div class="project-actions">
-              <a class="link-arrow" href={`#case-study-${slug}`} data-project-open={slug}>View case study</a>
+              <a class="link-arrow" href={`#work/${slug}`} data-project-open={slug} aria-label={`View case study: ${project.data.title}`}>View case study</a>
               {project.data.projectUrl && (
-                <a class="link-arrow" href={project.data.projectUrl} target="_blank" rel="noreferrer">Visit website</a>
+                <a class="link-arrow" href={project.data.projectUrl} target="_blank" rel="noreferrer" aria-label={`Visit website: ${project.data.title} (opens in a new tab)`}>Visit website</a>
               )}
             </div>
           </div>
-          {project.data.coverImage && (
+          {cover && (
             <img
               class="project-thumbnail"
-              src={project.data.coverImage}
-              width="1200"
-              height="760"
+              src={cover.preview}
+              {...cover.thumbnail}
               alt={getCoverAlt(project)}
-              loading={index === 0 ? 'eager' : 'lazy'}
+              loading="lazy"
+              decoding="async"
             />
           )}
         </article>
@@ -98,16 +100,17 @@ const getCoverAlt = (project: CollectionEntry<'projects'>) => project.data.cover
       <p class="project-empty prose-copy" data-project-empty hidden>No projects match this filter.</p>
     </div>
 
-    {initialPreview && (
+    {initialPreview?.cover && (
       <figure class="project-preview" data-project-preview hidden aria-live="polite">
         <img
-          src={initialPreview.data.coverImage}
-          width="1200"
-          height="760"
-          alt={getCoverAlt(initialPreview)}
+          src={initialPreview.cover.preview}
+          {...initialPreview.cover.thumbnail}
+          alt={getCoverAlt(initialPreview.project)}
+          loading="lazy"
+          decoding="async"
           data-project-preview-image
         />
-        <figcaption data-project-preview-caption>{initialPreview.data.title}</figcaption>
+        <figcaption data-project-preview-caption>{initialPreview.project.data.title}</figcaption>
       </figure>
     )}
   </div>
@@ -126,14 +129,15 @@ const getCoverAlt = (project: CollectionEntry<'projects'>) => project.data.cover
   </div>
 
   <div class="case-study-list" data-case-study-list>
-    {renderedProjects.map(({ project, Content, slug }, index) => (
-      <article
+    {renderedProjects.map(({ project, Content, slug, cover }, index) => (
+      <div
+        role="region"
         id={`case-study-${slug}`}
         class="project-case-study"
         data-case-study={slug}
         aria-labelledby={`case-study-title-${slug}`}
       >
-        <div class="case-study-shell">
+        <article id={`work/${slug}`} class="case-study-shell">
           <header class="case-study-header">
             <div>
               <p class="eyebrow">Special Report · Project {String(index + 1).padStart(2, '0')}</p>
@@ -158,12 +162,13 @@ const getCoverAlt = (project: CollectionEntry<'projects'>) => project.data.cover
             )}
           </dl>
 
-          {project.data.coverImage && (
+          {cover && (
             <img
               class="case-study-cover"
-              src={project.data.coverImage}
-              width="1200"
-              height="760"
+              src={cover.src}
+              srcset={cover.full && cover.full.width > 640 ? `${cover.preview} 640w, ${cover.src} ${cover.full.width}w` : undefined}
+              sizes="(max-width: 640px) 100vw, 1280px"
+              {...cover.full}
               alt={getCoverAlt(project)}
               loading="lazy"
             />
@@ -184,8 +189,8 @@ const getCoverAlt = (project: CollectionEntry<'projects'>) => project.data.cover
             <p>{project.data.technologies.join(' · ')}</p>
           </div>
           <a class="action-link action-link--primary" href="#contact" data-chapter-link="contact">{enquiryCTA}</a>
-        </div>
-      </article>
+        </article>
+      </div>
     ))}
   </div>
 </div>
@@ -207,7 +212,7 @@ const getCoverAlt = (project: CollectionEntry<'projects'>) => project.data.cover
   .filter-buttons button {
     min-height: 2.75rem;
     padding: 0.55rem 0.8rem;
-    border: 1px solid var(--color-rule);
+    border: 1px solid var(--color-ink-muted);
     background: transparent;
     cursor: pointer;
     font-size: 0.7rem;
@@ -261,7 +266,7 @@ const getCoverAlt = (project: CollectionEntry<'projects'>) => project.data.cover
 
   .case-study-list { gap: 2rem; padding-top: clamp(3rem, 6vw, 6rem); }
   .project-case-study { scroll-margin-top: 6rem; border: 1px solid var(--color-rule); background: var(--color-paper-light); }
-  .case-study-shell { padding: clamp(1.25rem, 4vw, 4rem); }
+  .case-study-shell { padding: clamp(1.25rem, 4vw, 4rem); scroll-margin-top: 6rem; }
   .case-study-header { display: flex; justify-content: space-between; gap: 1.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--color-rule); }
   .case-study-header > div { min-width: 0; }
   .case-study-header h3 { overflow-wrap: anywhere; }

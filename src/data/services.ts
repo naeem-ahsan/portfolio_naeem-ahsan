@@ -79,7 +79,7 @@ export const services: readonly Service[] = [
       'Ongoing feature improvements',
       'Content and campaign support',
       'WordPress and Shopify troubleshooting',
-      'Preventive maintenance',
+      'WordPress maintenance and plugin updates',
       'Long-term development support',
     ],
   },

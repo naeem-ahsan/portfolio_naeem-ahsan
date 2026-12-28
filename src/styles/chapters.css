@@ -67,6 +67,10 @@
     text-transform: uppercase;
   }
 
+  .chapter-deck[data-enhanced="true"] .chapter-tab:focus-visible {
+    outline-offset: -5px;
+  }
+
   .chapter-deck[data-enhanced="true"] .chapter-panel[data-active="true"] .chapter-tab {
     pointer-events: none;
     opacity: 0;

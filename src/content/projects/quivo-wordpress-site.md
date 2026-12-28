@@ -22,6 +22,7 @@ technologies:
 featured: true
 order: 3
 coverImage: /images/projects/project-quivo.webp
+coverImageAlt: Quivo homepage featuring a Mediterranean dish with links to the menu, outlets and reservations
 gallery:
   - /images/projects/project-quivo.webp
 role: Web Application Developer

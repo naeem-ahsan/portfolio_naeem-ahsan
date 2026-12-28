@@ -9,7 +9,6 @@ import PortfolioIndexController from '../components/vue/PortfolioIndexController
 import ProjectArchive from '../components/vue/ProjectArchive.vue';
 import { getCollection } from 'astro:content';
 import { navigation } from '../data/navigation';
-import { profile } from '../data/profile';
 import MainLayout from '../layouts/MainLayout.astro';
 import About from '../sections/About.astro';
 import Contact from '../sections/Contact.astro';
@@ -35,11 +34,11 @@ const featuredProjects = projects
 ---
 
 <MainLayout
-  title={`${profile.name} — ${profile.professionalTitle}`}
-  description="Naeem Ahsan is a web application developer in Kuala Lumpur specialising in CMS, e-commerce and modern frontend development."
+  title="Freelance Web Developer Malaysia | WordPress & Shopify | Naeem Ahsan"
+  description="Freelance web developer in Kuala Lumpur, Malaysia. Building WordPress websites and Shopify stores since 2020, with redesigns and ongoing support for small businesses."
 >
   <MobileHeader />
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     <div
       id="portfolio-deck"
       class="chapter-deck"

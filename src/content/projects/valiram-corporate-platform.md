@@ -24,6 +24,7 @@ technologies:
 featured: true
 order: 2
 coverImage: /images/projects/project-valiram.webp
+coverImageAlt: Valiram homepage with a cityscape banner and navigation for brands, stores and careers
 gallery:
   - /images/projects/project-valiram.webp
 role: Web Application Developer

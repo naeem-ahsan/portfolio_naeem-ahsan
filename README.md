@@ -2,7 +2,7 @@
 
 A production-oriented, single-page portfolio for Naeem Ahsan, Web Application Developer in Kuala Lumpur, Malaysia. The site uses an original editorial interface inspired by late-1990s independent publications: cream paper, high-contrast serif type, monospace metadata, thin rules, horizontal desktop chapters, and one red Portfolio Index.
 
-The repository currently contains editable placeholder biography, project, portrait, canonical-domain, and social-preview data. Complete the [publication checklist](#publication-readiness-checklist) before deploying publicly.
+Complete the [publication checklist](#publication-readiness-checklist) before deploying publicly. The canonical site is `https://naeemahsan.com/`.
 
 ## Design concept
 
@@ -144,7 +144,7 @@ The site targets WCAG 2.2 AA where practical and includes:
 - Background inertness and scroll locking while overlays are open
 - Reduced-motion handling
 - Focus-equivalent project previews and direct touch thumbnails
-- Explicit image dimensions and descriptive placeholder alt text
+- Explicit image dimensions and descriptive alt text
 - State indicators that do not rely on colour alone
 
 Before publication, test with keyboard navigation, browser zoom/reflow, reduced motion, and at least one screen reader using the final content and images.
@@ -220,15 +220,19 @@ Update `src/data/profile.ts` for:
 
 Update `src/data/socialLinks.ts` for GitHub, LinkedIn and email links. Change `placeholder` to `false` only for approved public URLs; only approved external links are included in Person `sameAs` structured data.
 
-Update the canonical-domain placeholder in `astro.config.mjs` and replace any placeholder SEO copy or assets before deployment.
+## SEO and generated assets
+
+The seven chapters and all case studies share one HTML document. Keep the homepage title and description in `src/pages/index.astro`. The layout generates canonical, Open Graph and Twitter metadata and a JSON-LD graph linking Naeem to the six services in `src/data/services.ts`. Keep the service IDs and Markdown project slugs unique and stable.
+
+The static build generates `/sitemap.xml`, a 1200 × 630 PNG at `/og/naeem-ahsan.png` from `src/assets/social.svg`, and WebP variants under `/media/`. Use unique filenames for project covers in `public/images/projects/`. Keep original files in place and set `coverImageAlt` when adding a project. No additional runtime configuration or analytics service is required.
 
 ## Replace the portrait
 
-1. Add the approved image under `src/assets/portraits/` or `public/images/`.
+1. Add the approved portrait under `public/images/portrait/`.
 2. Update `profile.portrait` in `src/data/profile.ts`.
 3. Replace the portrait alt text in `src/sections/FrontPage.astro` with an accurate description.
 4. Use explicit dimensions and an appropriately compressed modern format.
-5. Remove the placeholder caption after approval.
+5. Rebuild and check the 160px and 320px WebP variants.
 
 Do not use the portrait from the design reference.
 
@@ -275,14 +279,14 @@ The Worker accepts same-origin JSON only, caps the body at 32 KiB, checks a hidd
 
 ## Custom domain and HTTPS
 
-1. Replace `https://example.com` in `astro.config.mjs` with the approved canonical origin.
-2. Update or replace `public/robots.txt` if a sitemap is added later.
+1. Confirm the canonical origin in `astro.config.mjs`. If it changes, update the sitemap URL in `public/robots.txt` too.
+2. Verify `/robots.txt`, `/sitemap.xml` and `/og/naeem-ahsan.png` in a preview build.
 3. Add the domain under the Worker’s Domains & Routes settings.
 4. Follow Cloudflare's DNS ownership instructions.
 5. Wait for the certificate to become active and verify HTTPS.
 6. Confirm canonical, Open Graph and Twitter image URLs in the generated page source.
 
-Do not publish while canonical metadata still points to `example.com`.
+After release, check the live social image, validate structured data and submit the sitemap in Search Console.
 
 ## Publication readiness checklist
 
@@ -300,8 +304,8 @@ Do not publish while canonical metadata still points to `example.com`.
 - [ ] Add only verified project outcomes and metrics.
 - [ ] Review NDA/confidentiality state for every project.
 - [ ] Add public project/repository URLs where permitted.
-- [ ] Replace the Open Graph placeholder image.
-- [ ] Replace the `example.com` canonical domain.
+- [x] Replace the Open Graph placeholder image.
+- [x] Set the canonical domain to naeemahsan.com.
 - [ ] Re-run keyboard, screen-reader, responsive and reduced-motion checks with final content.
 - [ ] Run `npm run check` and `npm run build` immediately before deployment.
 
