@@ -4,12 +4,12 @@ import { profile } from '../../data/profile';
 
 <header class="mobile-header">
   <div>
-    <a class="mobile-name" href="#about">{profile.name}</a>
-    <p>{profile.professionalTitle} · CMS · E-commerce</p>
+    <a class="mobile-name" href="#home" data-chapter-link="home">{profile.name}</a>
+    <p>{profile.freelanceTitle}</p>
   </div>
-  <button type="button" data-index-trigger aria-haspopup="dialog" aria-controls="portfolio-index-dialog">
+  <a class="menu-trigger" href="#index" data-index-trigger aria-haspopup="dialog" aria-controls="portfolio-index-dialog">
     Menu
-  </button>
+  </a>
 </header>
 
 <style>
@@ -29,7 +29,7 @@ import { profile } from '../../data/profile';
   }
 
   .mobile-name,
-  button {
+  .menu-trigger {
     font-size: 0.8rem;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -55,7 +55,10 @@ import { profile } from '../../data/profile';
     text-transform: uppercase;
   }
 
-  button {
+  .menu-trigger {
+    display: grid;
+    place-items: center;
+    text-decoration: none;
     flex: 0 0 auto;
     min-width: 3.75rem;
     min-height: 2.75rem;

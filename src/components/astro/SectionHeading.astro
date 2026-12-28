@@ -1,19 +1,19 @@
 ---
+import { navigation } from '../../data/navigation';
+import type { ChapterId } from '../../data/types';
+
 interface Props {
-  id: string;
-  numeral: string;
-  title: string;
+  id: ChapterId;
   kicker?: string;
-  level?: 1 | 2;
 }
 
-const { id, numeral, title, kicker, level = 2 } = Astro.props;
-const HeadingTag = level === 1 ? 'h1' : 'h2';
+const { id, kicker } = Astro.props;
+const { numeral, label, shortLabel } = navigation.find(item => item.id === id)!;
 ---
 
 <header class="section-heading">
-  <p class="eyebrow">Part {numeral}</p>
-  <HeadingTag id={`heading-${id}`} class="chapter-title" tabindex="-1">{title}</HeadingTag>
+  <p class="eyebrow">Part {numeral} · {shortLabel}</p>
+  <h2 id={`heading-${id}`} class="chapter-title" tabindex="-1">{label}</h2>
   {kicker && <p class="section-kicker">{kicker}</p>}
 </header>
 

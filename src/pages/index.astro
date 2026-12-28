@@ -9,15 +9,21 @@ import PortfolioIndexController from '../components/vue/PortfolioIndexController
 import ProjectArchive from '../components/vue/ProjectArchive.vue';
 import { getCollection } from 'astro:content';
 import { navigation } from '../data/navigation';
-import { profile } from '../data/profile';
 import MainLayout from '../layouts/MainLayout.astro';
 import About from '../sections/About.astro';
 import Contact from '../sections/Contact.astro';
-import Experience from '../sections/Experience.astro';
+import FrontPage from '../sections/FrontPage.astro';
+import Process from '../sections/Process.astro';
+import QuestionDesk from '../sections/QuestionDesk.astro';
 import SelectedWork from '../sections/SelectedWork.astro';
-import Skills from '../sections/Skills.astro';
+import Services from '../sections/Services.astro';
 
-const projects = (await getCollection('projects', ({ data }) => !data.draft))
+const sections = {
+  home: FrontPage, services: Services, work: SelectedWork, process: Process,
+  about: About, faq: QuestionDesk, contact: Contact,
+};
+
+const projects = (await getCollection('projects', ({ data }) => !data.draft && !data.placeholder))
   .sort((a, b) => a.data.order - b.data.order);
 const featuredProjects = projects
   .filter((project) => project.data.featured)
@@ -28,22 +34,25 @@ const featuredProjects = projects
 ---
 
 <MainLayout
-  title={`${profile.name} — ${profile.professionalTitle}`}
-  description="Naeem Ahsan is a web application developer in Kuala Lumpur specialising in CMS, e-commerce and modern frontend development."
+  title="Freelance Web Developer Malaysia | WordPress & Shopify | Naeem Ahsan"
+  description="Freelance web developer in Kuala Lumpur, Malaysia. Building WordPress websites and Shopify stores since 2020, with redesigns and ongoing support for small businesses."
 >
   <MobileHeader />
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     <div
       id="portfolio-deck"
       class="chapter-deck"
-      data-active-chapter="about"
+      data-active-chapter={navigation[0].id}
       style={`--collapsed-chapter-count: ${navigation.length - 1}`}
     >
-      <ChapterPanel item={navigation[0]} active><About /></ChapterPanel>
-      <ChapterPanel item={navigation[1]}><SelectedWork projects={projects} /></ChapterPanel>
-      <ChapterPanel item={navigation[2]}><Experience /></ChapterPanel>
-      <ChapterPanel item={navigation[3]}><Skills /></ChapterPanel>
-      <ChapterPanel item={navigation[4]}><Contact /></ChapterPanel>
+      {navigation.map((item, index) => {
+        const Section = sections[item.id];
+        return (
+          <ChapterPanel item={item} active={index === 0}>
+            <Section projects={projects} />
+          </ChapterPanel>
+        );
+      })}
     </div>
   </main>
   <PortfolioIndex featuredProjects={featuredProjects} />

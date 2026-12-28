@@ -2,19 +2,23 @@ import type { SkillGroup } from './types';
 
 export const skillGroups: SkillGroup[] = [
   {
-    title: 'Full-Stack Web Development',
-    skills: ['PHP', 'JavaScript', 'TypeScript', 'Liquid', 'HTML5', 'CSS / SCSS', 'MySQL', 'Astro.js', 'Vue.js', 'Laravel', 'Bootstrap', 'Tailwind CSS', 'jQuery']
+    title: 'Business websites',
+    description: 'Custom themes and content editors that let teams manage their own pages.',
+    skills: ['WordPress', 'Webflow', 'Sanity'],
   },
   {
-    title: 'CMS & Commerce Platforms',
-    skills: ['WordPress', 'Shopify', 'WooCommerce', 'Webflow', 'Drupal', 'Sanity']
+    title: 'Online stores',
+    description: 'Storefronts, product pages and checkout features for online retailers.',
+    skills: ['Shopify', 'Liquid', 'WooCommerce'],
   },
   {
-    title: 'DevOps, Servers & Automation',
-    skills: ['Docker', 'Jenkins', 'GitHub Actions', 'cPanel', 'Plesk', 'Playwright']
+    title: 'Web applications',
+    description: 'Registration systems, custom plugins and connections between business tools.',
+    skills: ['PHP', 'TypeScript', 'Vue.js', 'MySQL'],
   },
   {
-    title: 'Tools, Workflows & Creative',
-    skills: ['Git', 'Bitbucket', 'Postman', 'Jira', 'Confluence', 'Freshdesk', 'Claude Code', 'GitHub Copilot', 'OpenAI Codex', 'Antigravity', 'Figma', 'Adobe Photoshop', 'Adobe Premiere Pro']
-  }
+    title: 'Testing & delivery',
+    description: 'Automated checks for important tasks such as signing in and completing a purchase.',
+    skills: ['Playwright', 'GitHub Actions', 'Jenkins'],
+  },
 ];

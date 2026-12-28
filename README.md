@@ -2,7 +2,7 @@
 
 A production-oriented, single-page portfolio for Naeem Ahsan, Web Application Developer in Kuala Lumpur, Malaysia. The site uses an original editorial interface inspired by late-1990s independent publications: cream paper, high-contrast serif type, monospace metadata, thin rules, horizontal desktop chapters, and one red Portfolio Index.
 
-The repository currently contains editable placeholder biography, project, portrait, canonical-domain, and social-preview data. Complete the [publication checklist](#publication-readiness-checklist) before deploying publicly.
+Complete the [publication checklist](#publication-readiness-checklist) before deploying publicly. The canonical site is `https://naeemahsan.com/`.
 
 ## Design concept
 
@@ -20,9 +20,9 @@ The implementation adapts the composition in `design-reference/editorial-layout-
 - Astro Content Collections with Markdown project files and Zod validation
 - Self-hosted Bodoni Moda Variable and IBM Plex Mono fonts through Fontsource
 - Native CSS, History API, focus management, `inert`, and semantic HTML
-- Cloudflare Pages-compatible output in `dist/`
+- Cloudflare Workers serving static assets from `dist/` and handling `POST /api/enquiry`
 
-There is no database, server-rendered runtime, custom backend, CMS, UI library, animation package, or Cloudflare adapter.
+Astro remains static. The enquiry Worker forwards validated briefs by email without an application database. See [enquiry setup](#project-enquiry-setup) before enabling delivery.
 
 ## Local setup
 
@@ -46,6 +46,8 @@ Open the local URL printed by Astro. Personal details and project content can be
 | `npm run check` | Run Astro and TypeScript diagnostics. |
 | `npm run build` | Generate the static production site in `dist/`. |
 | `npm run preview` | Serve the latest `dist/` build locally. |
+| `npx wrangler@4 dev --local` | Serve the built site and enquiry Worker together. |
+| `node --experimental-strip-types --test tests/enquiry.test.mjs` | Run local validation and Worker tests with mocked email delivery. |
 
 Astro telemetry is disabled in these scripts so validation remains workspace-local and reproducible in restricted environments.
 
@@ -60,7 +62,7 @@ src/
 ├── data/               # Profile, navigation, social, education, skills and experience data
 ├── layouts/            # Document metadata and page shell
 ├── pages/              # Astro route composition and content query
-├── sections/           # Five portfolio chapters
+├── sections/           # Seven portfolio chapters and About subsections
 ├── styles/             # Fonts, tokens, typography and chapter behavior
 └── content.config.ts   # Content Collection schema
 
@@ -94,11 +96,11 @@ The Vue components control existing Astro-rendered elements through stable data 
 
 At 1024px and wider:
 
-- About opens by default.
+- Home (The Front Page) opens by default. `src/data/navigation.ts` defines the order, Roman numerals, editorial titles and plain-language menu labels.
 - Selecting a collapsed chapter expands it and collapses the previous chapter.
 - Left/Right Arrow, Home and End move among chapter controls; Enter and Space activate buttons.
 - User-activated changes move focus to the selected chapter heading.
-- `#about`, `#work`, `#experience`, `#skills`, and `#contact` are canonical chapter hashes.
+- The seven chapter hashes are `#home`, `#services`, `#work`, `#process`, `#about`, `#faq` and `#contact`. The previous `#introduction` redirects to Home. `#experience` and `#skills` open their respective subsections in About. Service links retain `#contact/<service-id>`.
 - Back and Forward restore chapter state without forced focus changes.
 - The red Index opens with its visible trigger or optional Cmd/Ctrl+K shortcut.
 - The active panel scrolls internally when its content is taller than the viewport.
@@ -142,7 +144,7 @@ The site targets WCAG 2.2 AA where practical and includes:
 - Background inertness and scroll locking while overlays are open
 - Reduced-motion handling
 - Focus-equivalent project previews and direct touch thumbnails
-- Explicit image dimensions and descriptive placeholder alt text
+- Explicit image dimensions and descriptive alt text
 - State indicators that do not rely on colour alone
 
 Before publication, test with keyboard navigation, browser zoom/reflow, reduced motion, and at least one screen reader using the final content and images.
@@ -202,7 +204,7 @@ Update `src/data/education.ts`. Each entry supports a qualification, institution
 
 ## Edit skills
 
-Update `src/data/skills.ts`. Add, remove, or reorder groups and skill names in that one file. The Skills chapter generates its classified directory from the exported array.
+Update `src/data/skills.ts` to maintain capability descriptions and selected technologies in About’s Classifieds & Skills directory.
 
 ## Replace profile data
 
@@ -218,15 +220,19 @@ Update `src/data/profile.ts` for:
 
 Update `src/data/socialLinks.ts` for GitHub, LinkedIn and email links. Change `placeholder` to `false` only for approved public URLs; only approved external links are included in Person `sameAs` structured data.
 
-Update the canonical-domain placeholder in `astro.config.mjs` and replace any placeholder SEO copy or assets before deployment.
+## SEO and generated assets
+
+The seven chapters and all case studies share one HTML document. Keep the homepage title and description in `src/pages/index.astro`. The layout generates canonical, Open Graph and Twitter metadata and a JSON-LD graph linking Naeem to the six services in `src/data/services.ts`. Keep the service IDs and Markdown project slugs unique and stable.
+
+The static build generates `/sitemap.xml`, a 1200 × 630 PNG at `/og/naeem-ahsan.png` from `src/assets/social.svg`, and WebP variants under `/media/`. Use unique filenames for project covers in `public/images/projects/`. Keep original files in place and set `coverImageAlt` when adding a project. No additional runtime configuration or analytics service is required.
 
 ## Replace the portrait
 
-1. Add the approved image under `src/assets/portraits/` or `public/images/`.
+1. Add the approved portrait under `public/images/portrait/`.
 2. Update `profile.portrait` in `src/data/profile.ts`.
-3. Replace the portrait alt text in `src/sections/About.astro` with an accurate description.
+3. Replace the portrait alt text in `src/sections/FrontPage.astro` with an accurate description.
 4. Use explicit dimensions and an appropriately compressed modern format.
-5. Remove the placeholder caption after approval.
+5. Rebuild and check the 160px and 320px WebP variants.
 
 Do not use the portrait from the design reference.
 
@@ -246,7 +252,7 @@ Do not use the portrait from the design reference.
 5. Run `npm run build` and preview locally.
 6. Commit the reviewed files.
 7. Push the branch to GitHub.
-8. Cloudflare Pages rebuilds the static site.
+8. Workers Builds rebuilds the site on the connected production branch.
 
 Example:
 
@@ -256,32 +262,31 @@ git commit -m "Add new portfolio project"
 git push
 ```
 
-## Cloudflare Pages deployment
+## Project enquiry setup
 
-This project uses Astro static output and needs no Cloudflare adapter.
+The connected deployment uses Workers Builds. Astro dev, Astro preview and a static-only Pages upload do **not** run the endpoint. Email and WhatsApp are independent fallback links. The JS-enhanced form only reports success after Resend accepts the message and returns an ID. That does not guarantee inbox delivery.
 
-1. Push the repository to GitHub.
-2. In Cloudflare Pages, create a project and connect the GitHub repository.
-3. Select the intended production branch.
-4. Configure:
-   - Build command: `npm run build`
-   - Output directory: `dist`
-   - Node.js: 22.12.0 or newer
-5. Save and run the first deployment.
-6. Verify the production URL, chapter hashes, project deep links, social metadata and placeholder checklist.
+1. Confirm that `wrangler.jsonc` names the connected Worker (`naeem-ahsan`) and uses a rate-limit namespace ID unique to this account. Keep the production branch unchanged. Review the configuration before pushing: the production branch deploys automatically.
+2. In [Resend](https://resend.com/domains), verify a sending domain and create a sending-only key scoped to it. Use a sender on that domain, not the visitor’s email. Confirm that you want to use this provider for client enquiries.
+3. Set these **runtime secrets** under the Worker’s Settings → Variables and Secrets, separately for any test and production environments. Do not use Astro public variables, commit credentials, or put them in build commands.
+   - `RESEND_API_KEY` — sending key.
+   - `ENQUIRY_FROM` — verified sender address, e.g. `projects@your-domain.example`.
+   - `ENQUIRY_TO` — the inbox that should receive enquiries. The visitor’s address is used for Reply-To only.
+4. Run `npm run build` and `npx wrangler@4 dev --local`. Without credentials, a valid submission returns 503 and retains the draft. For a deliberate delivery test, use an ignored root `.dev.vars` file with those three `KEY=value` pairs and a test inbox. **Local mode still calls Resend when configured.** Check receipt and Reply-To using test data only.
+5. In Workers Builds, use `npm run build` and `npx wrangler@4 deploy` from the repository root with Node 22.12+; remove old static-only deploy flags. Wrangler reads the Worker entry point, static assets and rate limit from the config. Verify the Worker URL, domain, form and direct links in a preview before production.
 
-Pull requests and non-production branches can use Cloudflare preview deployments. Pushing the configured production branch triggers an automatic production rebuild.
+The Worker accepts same-origin JSON only, caps the body at 32 KiB, checks a hidden spam field and limits requests to five per IP per minute per Cloudflare location. Rate limits are approximate. Missing bindings fail closed. The Worker sends plain text to the configured inbox without logging submitted fields. Review mailbox and provider retention settings for your business. See [Cloudflare rate limits](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/), [Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/) and [Resend’s email API](https://resend.com/docs/api-reference/emails/send-email).
 
 ## Custom domain and HTTPS
 
-1. Replace `https://example.com` in `astro.config.mjs` with the approved canonical origin.
-2. Update or replace `public/robots.txt` if a sitemap is added later.
-3. Add the domain under the Pages project's custom-domain settings.
+1. Confirm the canonical origin in `astro.config.mjs`. If it changes, update the sitemap URL in `public/robots.txt` too.
+2. Verify `/robots.txt`, `/sitemap.xml` and `/og/naeem-ahsan.png` in a preview build.
+3. Add the domain under the Worker’s Domains & Routes settings.
 4. Follow Cloudflare's DNS ownership instructions.
 5. Wait for the certificate to become active and verify HTTPS.
 6. Confirm canonical, Open Graph and Twitter image URLs in the generated page source.
 
-Do not publish while canonical metadata still points to `example.com`.
+After release, check the live social image, validate structured data and submit the sitemap in Search Console.
 
 ## Publication readiness checklist
 
@@ -299,8 +304,8 @@ Do not publish while canonical metadata still points to `example.com`.
 - [ ] Add only verified project outcomes and metrics.
 - [ ] Review NDA/confidentiality state for every project.
 - [ ] Add public project/repository URLs where permitted.
-- [ ] Replace the Open Graph placeholder image.
-- [ ] Replace the `example.com` canonical domain.
+- [x] Replace the Open Graph placeholder image.
+- [x] Set the canonical domain to naeemahsan.com.
 - [ ] Re-run keyboard, screen-reader, responsive and reduced-motion checks with final content.
 - [ ] Run `npm run check` and `npm run build` immediately before deployment.
 

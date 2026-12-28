@@ -1,0 +1,16 @@
+{
+  "name": "naeem-ahsan",
+  "compatibility_date": "2026-07-22",
+  "main": "./worker/index.ts",
+  "assets": {
+    "directory": "./dist",
+    "run_worker_first": ["/api/*"]
+  },
+  "ratelimits": [
+    {
+      "name": "ENQUIRY_LIMIT",
+      "namespace_id": "61006",
+      "simple": { "limit": 5, "period": 60 }
+    }
+  ]
+}

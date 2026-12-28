@@ -464,4 +464,54 @@ No feature will be marked complete solely because it builds; interaction accepta
 
 ## 11. Approval gate
 
-All implementation milestones are complete. Publication remains gated by the personal-content checklist in the README: approved portrait, biography, experience label and availability, project facts/screenshots/outcomes, canonical domain, and Open Graph image.
+### Client-focused refresh
+
+Phase 1 is complete. About now introduces Naeem as an independent web developer in Kuala Lumpur and places Discuss a project and View selected work before the biography. Contact invites a short brief through the existing Email and WhatsApp links. The shared CV link points to the PDF already in the checkout.
+
+Validation on 2026-12-09 passed `npm run check` and `npm run build`. Browser checks covered the opening links and history at 320, 375, 1023, 1024 and 1440px, desktop heading focus, the native Contact anchor with JavaScript disabled, and all three case-study deep links.
+
+Step 02, the hero redesign, is complete. The headline, freelance availability and project actions lead the opening chapter. A short credibility section precedes the longer biography, education and CV download. The hero uses “5+ years” and cites 2020 as the start of Naeem’s development career. The employment dates include gaps and do not establish six full years of work.
+
+`npm run check` and `npm run build` passed. Browser checks at 320, 375, 1023, 1024 and 1440px verified both actions, keyboard activation, desktop heading focus and browser history with reduced motion enabled. The Contact anchor worked with JavaScript disabled, and all three case-study deep links opened.
+
+Step 03 adds the Services Directory directly below the hero, using six numbered listings with benefits, deliverables and project-based quotation copy. The service data also supplies the optional Contact selector. Service links open Contact with the relevant option selected and include the service in the email subject or WhatsApp draft.
+
+`npm run check` and `npm run build` passed. Browser checks from 320px to 1440px covered layout, keyboard navigation, focus and history. All six service links preselected the correct service and updated both contact links. Service links also reached Contact with JavaScript disabled.
+
+Step 04 updates Selected Work with business-led summaries, project-type filters, highlights and a consistent case-study structure. PROLAB is identified as independent freelance work. Valiram and Quivo are employer projects. The experience section links visitors to the career archive and Contact.
+
+`npm run check` and `npm run build` passed. Browser checks at six widths covered the category filters, the enquiry CTA and the three case-study links. The final build also confirmed Quivo’s employer label in the archive and case study.
+
+After Naeem confirmed completion, the Shopify CRM Loyalty App moved into Selected Work as an employer team contribution under E-commerce applications. The text-only entry has a case study and supports a cover image once the screenshot is supplied. `npm run check` and `npm run build` passed. Generated HTML confirms four project entries, the completed loyalty case study, and three project thumbnails.
+
+After Naeem supplied the INVITE by Valiram screenshots, the dashboard became the project cover and the checkout extension became a captioned figure in the case study. The copy now explains points balances, tier progress and checkout redemption. `npm run check` and `npm run build` passed, and both PNGs and their references were verified in the static output.
+
+Step 05 adds Process & FAQ as Part III after Selected Work, accessible from the chapter tabs and Portfolio Index at `#process`. From Brief to Launch presents five stages on a responsive timeline. The Question Desk uses native disclosures for eleven questions, followed by a project enquiry link. Both sections use `src/data/process.ts`. Existing chapter and project URLs are unchanged.
+
+`npm run check` and `npm run build` passed. Local Chrome checks at 320, 375, 768, 1023, 1024, 1200 and 1440px verified chapter widths, index navigation, visible keyboard focus, Tab/Shift+Tab, Enter/Space, Contact and back navigation. With JavaScript disabled, a keyboard-opened answer exposed its expanded state in the accessibility tree.
+
+Step 06 replaces Final Edition with “Let’s Build Something Together.” The enquiry form shares its service options, optional budget ranges and validation with a Cloudflare Worker. “Discuss Your Project” now links the hero, service listings, navigation and case studies to Contact. Service links preselect an option and update the direct email and WhatsApp drafts. Download CV remains in About.
+
+The recorded Workers Builds deployment now needs the Worker entry point and bindings in `wrangler.jsonc`, not just a static asset upload. Follow [Project enquiry setup](../README.md#project-enquiry-setup) for Resend domain verification, runtime secrets, rate limits and the preview delivery test. No real messages were sent or deployment performed during implementation.
+
+Local validation: Astro checks and build, five Node test groups with mocked provider responses, and Chrome checks at nine widths from 320 to 1920px against Wrangler. Checks covered field labels, required-field focus, six service links, direct contact without JS, case-study exit/history, retained drafts without credentials and HTTP 429 responses. Live credentials, inbox delivery and production routing remain unverified.
+
+Step 07 reorganises the site into Home, Services, Work, Process, About, FAQ and Contact. The shared navigation data sets the order, chapter numerals and editorial titles. Home is the new opening chapter. About contains the introduction, secondary CV link, expandable Career Archive, four capability groups in Classifieds & Skills, and Education. The index pairs plain-language labels with editorial titles and marks the current chapter.
+
+Existing project and service URLs remain unchanged. `#about` now leads to the biography, `#introduction` redirects to `#home`, and `#experience` and `#skills` target their About subsections. Local checks passed for Astro diagnostics, static build, five enquiry test groups and Chrome layouts at ten widths (320–1920px). Browser checks covered menu and keyboard navigation, mobile reading state, old anchors, all four project hashes, history, service preselection, reduced motion and the mobile index without JavaScript. No deployment.
+
+Step 08 deferred by request. No Upwork edition is present to audit. Direct contact on the main site is intentional. No analytics integration was found and no tracking was added.
+
+Step 09 — SEO, performance, accessibility and conversion QA is complete locally. The site remains one static HTML page with seven chapters and four case studies. Its title, description, canonical, sitemap, robots file and social metadata target naeemahsan.com. The build generates responsive WebP assets and a branded PNG. JSON-LD describes one person and the six published services. The career timeline supports “since 2020”; gaps preclude a verified six-year claim.
+
+| Lighthouse 12.8.2, local Astro preview | Performance | Accessibility | Best practices | SEO | LCP | CLS | Transfer |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Mobile before | 74 | 100 | 96 | 100 | 10.81 s | 0.0012 | 1,956,211 B |
+| Mobile after | 99 | 100 | 100 | 100 | 1.67 s | 0 | 152,382 B |
+| Desktop after | 100 | 100 | 100 | 100 | 0.49 s | 0.00076 | 220,554 B |
+
+These are individual lab runs, not production or field data. The mobile audit still identifies render-blocking CSS. Preserve the shared styles and measure the deployed site before splitting CSS. The static document retains full case studies for progressive enhancement.
+
+Validation: `npm run check`, `npm run build`, `git diff --check` and all five enquiry test groups passed. No lint script is defined. Chrome covered 375, 430, 768, 1024 and 1440px; interaction checks at 375 and 1440px included the six service links, four case studies, email/WhatsApp URL contents, index, filters, disclosure controls, focus handling and enquiry states with mocked responses. All 38 internal anchors resolved; 136 IDs were unique. Axe checks found no violations in the sampled mobile, desktop and overlay states after fixes. Text contrast on paper: ink 16.55:1, secondary text 4.81:1, dark accent 5.86:1. Light text on the red index is 4.53:1.
+
+Before publication: review the personal-content checklist, verify LinkedIn manually (HTTP 999 on automated request), configure and test actual delivery using the [Worker setup](../README.md#project-enquiry-setup), and test a screen reader and physical devices. After an approved release, check the live canonical and share preview, validate structured data and submit the sitemap. No production deployment performed.
